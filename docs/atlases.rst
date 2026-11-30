@@ -19,9 +19,9 @@ Defined by the 1988 Talairach and Tournoux atlas [1]_, this coordinate system es
 **711-2B** is 4dfp's native reference space, built from an average of 12 young-adult T1-weighted MRI scans aligned to 1988 Talairach proportions [2]_ [3]_. 
 Core 4dfp tools often provide shortcut options for ``711-2B`` to make using that atlas space easier. The three main ``711-2B`` grids are:
 
-- **111** (1 mm isotropic, :math:`176 \times 208 \times 176` voxels)
-- **222** (2 mm isotropic, :math:`128 \times 128 \times 75` voxels)
-- **333** (3 mm isotropic, :math:`48 \times 64 \times 48` voxels)
+- **111** (1 mm isotropic, 176 × 208 × 176 voxels)
+- **222** (2 mm isotropic, 128 × 128 × 75 voxels)
+- **333** (3 mm isotropic, 48 × 64 × 48 voxels)
 
 .. _atlas_711-2a:
 
