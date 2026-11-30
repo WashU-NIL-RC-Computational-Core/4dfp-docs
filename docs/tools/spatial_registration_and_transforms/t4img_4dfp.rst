@@ -51,7 +51,7 @@ Usage
    - - ``-O<outspace>``
      - Sets the output space and voxel grid (defaults to ``333.0``; see :ref:`t4img_outspace`):
 
-         - **711-2B shortcuts only** (``111``, ``222``, ``333[.n]``): Built-in resolution presets exclusively for WashU :ref:`711-2B <atlas_711-2b>` space.
+         - **711-2B shortcuts only** (``111``, ``222``, ``333[.n]``): Built-in resolution presets exclusively for :ref:`711-2B <atlas_711-2b>` space.
          - **Reference image** (``<image>``): Root name of an existing :term:`4dfp` volume whose grid and orientation to match; required for :ref:`MNI152 <atlas_mni>`, native, or custom spaces.
    - - ``-@<endian>``
      - Forces output binary format to :term:`Big-Endian` (``-@b``) or :term:`Little-Endian` (``-@l``); defaults to computer's endianness.
@@ -306,11 +306,19 @@ Examples
 
                **Error Output:**
 
-               ``t4imgs_4dfp`` parses ``-O`` with an empty reference name and treats ``111`` as ``<outfile>``, failing when attempting to open the output grid header:
+               ``t4imgs_4dfp`` parses ``-O`` with an empty reference name and treats ``111`` as ``<outfile>``, failing when attempting to open the output grid header. ``t4img_4dfp`` will create a ``.lst`` file.
 
                .. code-block:: text
 
-                  Output error
+                  t4imgs_4dfp 111.lst 111
+                  freesurfer t4imgs_4dfp.c
+                  Getifh: -0.4dfp.ifh read error, imgfile='-0.4dfp.img'
+                  get_4dfp_dimoe_quiet: -0.4dfp.img read error
+
+               .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/errors/space_in_O.png
+                  :alt: Missing -O
+                  :align: center
+                  :width: 80%
 
                .. admonition:: Resolution
                   :class: warning

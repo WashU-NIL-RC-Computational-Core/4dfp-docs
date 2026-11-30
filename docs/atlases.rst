@@ -3,50 +3,42 @@
 Atlases
 =======
 
-The 4dfp suite operates across several standard stereotactic coordinate systems (often referred to as atlas spaces). Because neuroimaging atlases and templates differ in their historical construction, overall brain scaling, origin definitions, and voxel matrix dimensions, spatial transformations (:term:`t4file`) and target sampling grids in 4dfp are always tied to a specific coordinate space.
-
 .. _atlas_talairach:
 
 Talairach Space (1988)
 ----------------------
 
-Defined by Jean Talairach and Pierre Tournoux in their 1988 stereotactic print atlas [1]_, this coordinate system establishes the anatomical conventions underlying 4dfp's native atlas space. Talairach space orients the brain along the horizontal **anterior commissure-posterior commissure (AC-PC)** line, placing the coordinate origin :math:`(0, 0, 0)` at the anterior commissure [1]_.
-
-Because the 1988 atlas was constructed from a single post-mortem hemisphere (a 60-year-old French female) [1]_, its overall bounding-box dimensions are notably compact compared to modern population MRI averages. Rather than requiring manual AC-PC landmarking on every individual scan, 4dfp relies on volumetric MRI templates that were linearly aligned and scaled to match 1988 Talairach brain proportions. As a result, coordinates reported in 4dfp's native atlas space correspond directly to 1988 Talairach coordinates [1]_ [2]_ [3]_.
+Defined by the 1988 Talairach and Tournoux atlas [1]_, this coordinate system establishes the anatomical conventions underlying 4dfp's native atlas space, placing the origin :math:`(0, 0, 0)` at the anterior commissure (AC) along the horizontal AC-PC line. 
+4dfp aligns images to volumetric MRI templates that are pre-scaled to match 1988 Talairach brain proportions [1]_ [2]_ [3]_.
 
 .. _atlas_711-2b:
 
 711-2B
 ------
 
-**711-2B** is the primary atlas space used throughout the 4dfp software suite [2]_ [3]_. Developed at Washington University in St. Louis in the mid-1990s, ``711-2B`` provides a high-contrast T1-weighted reference target for automated 3D intensity-based registration into 1988 Talairach coordinate space.
+**711-2B** is 4dfp's native reference space, built from an average of 12 young-adult T1-weighted MRI scans aligned to 1988 Talairach proportions [2]_ [3]_. 
+Core 4dfp tools often provide shortcut options for ``711-2B`` to make using that atlas space easier. The three main ``711-2B`` grids are:
 
-To construct the target, high-resolution T1-weighted MPRAGE scans from **12 healthy young adults** were mutually coregistered using 12-parameter affine transformations [2]_. The resulting group-average brain was then aligned to the 1988 Talairach & Tournoux atlas using the **9-parameter Spatial Normalization (SN)** method of Lancaster and Fox [4]_, which applies 3 translations, 3 rotations, and **3 independent linear scaling factors along the X, Y, and Z axes** to fit the average brain into the compact bounding-box dimensions of the 1988 Talairach atlas. ``711-2B`` is a slightly refined revision of an earlier iteration (:ref:`711-2A<atlas_711-2a>`) and serves as the enduring Washington University reference standard.
-
-Because ``711-2B`` serves as 4dfp's native coordinate system, the suite defines three canonical isotropic sampling grids tailored to its bounding box and AC-PC origin:
-
-- **111** (1 mm isotropic, :math:`176 \times 208 \times 176` voxels): Standard high-resolution lattice for structural imaging (T1w/MPRAGE, T2w), anatomical segmentation, and cortical surface projection.
-- **222** (2 mm isotropic, :math:`128 \times 128 \times 75` voxels): Intermediate lattice commonly used for group anatomical averages, PET imaging, diffusion workflows, and higher-resolution fMRI.
-- **333** (3 mm isotropic, :math:`48 \times 64 \times 48` voxels): Default lattice for 4D BOLD fMRI time series.
+- **111** (1 mm isotropic, :math:`176 \times 208 \times 176` voxels)
+- **222** (2 mm isotropic, :math:`128 \times 128 \times 75` voxels)
+- **333** (3 mm isotropic, :math:`48 \times 64 \times 48` voxels)
 
 .. _atlas_711-2a:
 
 711-2A (Legacy)
 ---------------
 
-**711-2A** was the initial release of Washington University's 12-subject young-adult MPRAGE reference target. It was subsequently superseded by :ref:`711-2B<atlas_711-2b>`, which introduced a minor, fixed affine adjustment to the template's scaling and alignment.
-
-Although ``711-2A`` is no longer used for new acquisitions, archival studies and legacy datasets still contain transformation matrices computed against ``711-2A``. Because the exact affine relationship between ``711-2A`` and ``711-2B`` is known, 4dfp natively supports converting legacy ``711-2A`` transforms into ``711-2B`` space so historical data can be resampled onto standard ``111``, ``222``, or ``333`` grids alongside modern cohorts.
+**711-2A** is an earlier iteration of :ref:`711-2B<atlas_711-2b>`. 4dfp tools sometimes include exact conversion transform between the two spaces so legacy ``711-2A`` data can be resampled onto standard ``711-2B`` grids.
 
 .. _atlas_mni:
 
-MNI305 and MNI152 Space
------------------------
+MNI152
+------
 
-Developed at the Montreal Neurological Institute by the International Consortium for Brain Mapping (ICBM) [5]_ [6]_, **MNI305** and its successor **MNI152** are the standard template spaces across many neuroimaging workflows. ``MNI305`` was constructed in two stages: first, manual anatomical landmarks (AC, PC, and cortical extents) were used to linearly align young-adult MRI scans into Talairach AC-PC orientation to form a first-pass mean image; second, all 305 T1-weighted volumes were automatically aligned to that initial average via 9-parameter linear 3D cross-correlation and intensity-averaged to eliminate manual landmarking variability [5]_. ``MNI152`` was subsequently generated by registering 152 higher-resolution T1-weighted scans onto ``MNI305`` [6]_.
+Developed at the Montreal Neurological Institute (MNI) and through the International Consortium for Brain Mapping (ICBM) [4]_, **MNI152** is a standard population-averaged space used as a final output target in most modern preprocessing pipelines. 
+Although a lot of modern pipelines will register the images directly to MNI space, there are pre-made :term:`t4files <t4file>` that can convert between ``711-2B`` and ``MNI152``..
 
-- **Structural Differences from 711-2B**: Because ``711-2B`` was linearly scaled to fit the compact bounding box of the post-mortem 1988 Talairach print atlas [1]_, whereas linear group averaging in ``MNI305`` and ``MNI152`` preserved the larger average brain volume of a living young-adult cohort [5]_ [6]_, ``711-2B`` is approximately **5% smaller in linear dimensions** than ``MNI152`` and is tilted roughly **2–3° nose-down** (anteriorly rotated around the left-right axis) with a shifted coordinate origin [7]_ [8]_.
-- **Role in 4dfp**: While ``711-2B`` remains 4dfp's native atlas space, 4dfp supports ``MNI152`` (and ``MNI305``) as an interoperable output space for studies and pipelines. Transformations into MNI space can either be estimated directly against an MNI template or composed from ``711-2B`` space using calibrated affine mappings between ``711-2B`` and ``MNI152``/``MNI305``. Because MNI space has a larger bounding box and different origin than ``711-2B``, MNI-aligned volumes must always use an MNI template grid (such as 1 mm or 2 mm isotropic ``MNI152``) rather than ``711-2B``'s ``111``, ``222``, or ``333`` grid definitions.
+.. rubric:: References
 
 .. rubric:: References
 
@@ -56,12 +48,4 @@ Developed at the Montreal Neurological Institute by the International Consortium
 
 .. [3] Buckner, R. L., Head, D., Parker, J., Fotenos, A. F., Marcus, D., Morris, J. C., & Snyder, A. Z. (2004). `A unified approach for morphometric and functional data analysis in young, old, and demented adults using automated atlas-based head size normalization: reliability and validation against manual measurement of total intracranial volume <https://doi.org/10.1016/j.neuroimage.2004.06.018>`_. *NeuroImage*, 23(2), 724–738.
 
-.. [4] Lancaster, J. L., Glass, T. G., Lankipalli, B. R., Downs, H., Mayberg, H., & Fox, P. T. (1995). `A modality-independent approach to spatial normalization of tomographic images of the human brain <https://doi.org/10.1002/hbm.460030305>`_. *Human Brain Mapping*, 3(3), 209–223.
-
-.. [5] Evans, A. C., Collins, D. L., Mills, S. R., Brown, E. D., Kelly, R. L., & Peters, T. M. (1993). `3D Statistical Neuroanatomical Models from 305 MRI Volumes <https://doi.org/10.1109/NSSMIC.1993.373602>`_. *1993 IEEE Conference Record Nuclear Science Symposium and Medical Imaging Conference*, 1813–1817.
-
-.. [6] Mazziotta, J., Toga, A., Evans, A., Fox, P., Lancaster, J., et al. (2001). `A probabilistic atlas and reference system for the human brain: International Consortium for Brain Mapping (ICBM) <https://doi.org/10.1098/rstb.2001.0915>`_. *Philosophical Transactions of the Royal Society of London. Series B: Biological Sciences*, 356(1412), 1293–1322.
-
-.. [7] Newbold, D. J., Laumann, T. O., Hoyt, C. R., Hampton, J. M., Montez, D. F., Raut, R. V., et al. (2020). `Plasticity and Spontaneous Activity Pulses in Disused Human Brain Circuits <https://doi.org/10.1016/j.neuron.2020.05.007>`_. *Neuron*, 107(3), 580–589.e6.
-
-.. [8] Montez, D. F., Van, A. N., Miller, R. L., Seider, N. A., Marek, S., Zheng, A., et al. (2023). `Using synthetic MR images for distortion correction <https://doi.org/10.1016/j.dcn.2023.101234>`_. *Developmental Cognitive Neuroscience*, 60, 101234.
+.. [4] Mazziotta, J., Toga, A., Evans, A., Fox, P., Lancaster, J., et al. (2001). `A probabilistic atlas and reference system for the human brain: International Consortium for Brain Mapping (ICBM) <https://doi.org/10.1098/rstb.2001.0915>`_. *Philosophical Transactions of the Royal Society of London. Series B: Biological Sciences*, 356(1412), 1293–1322.
