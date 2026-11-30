@@ -8,16 +8,14 @@ Atlases
 Talairach Space (1988)
 ----------------------
 
-Defined by the 1988 Talairach and Tournoux atlas [1]_, this coordinate system establishes the anatomical conventions underlying 4dfp's native atlas space, placing the origin :math:`(0, 0, 0)` at the anterior commissure (AC) along the horizontal AC-PC line. 
-4dfp aligns images to volumetric MRI templates that are pre-scaled to match 1988 Talairach brain proportions [1]_ [2]_ [3]_.
+Defined by the 1988 Talairach and Tournoux atlas [1]_, this coordinate system establishes the anatomical conventions underlying 4dfp's native atlas space, placing the origin :math:`(0, 0, 0)` at the anterior commissure (AC) along the horizontal AC-PC line. 4dfp aligns images to volumetric MRI templates that are pre-scaled to match 1988 Talairach brain proportions [1]_ [2]_ [3]_.
 
 .. _atlas_711-2b:
 
 711-2B
 ------
 
-**711-2B** is 4dfp's native reference space, built from an average of 12 young-adult T1-weighted MRI scans aligned to 1988 Talairach proportions [2]_ [3]_. 
-Core 4dfp tools often provide shortcut options for ``711-2B`` to make using that atlas space easier. The three main ``711-2B`` grids are:
+**711-2B** is 4dfp's native reference space, built from an average of 12 young-adult T1-weighted MRI scans aligned to 1988 Talairach proportions [2]_. Core 4dfp tools often provide built-in flags and defaults for targeting ``711-2B`` across three standard isotropic grids:
 
 - **111** (1 mm isotropic, 176 × 208 × 176 voxels)
 - **222** (2 mm isotropic, 128 × 128 × 75 voxels)
@@ -28,17 +26,14 @@ Core 4dfp tools often provide shortcut options for ``711-2B`` to make using that
 711-2A (Legacy)
 ---------------
 
-**711-2A** is an earlier iteration of :ref:`711-2B<atlas_711-2b>`. 4dfp tools sometimes include exact conversion transform between the two spaces so legacy ``711-2A`` data can be resampled onto standard ``711-2B`` grids.
+**711-2A** is an earlier iteration of :ref:`711-2B <atlas_711-2b>`. 4dfp tools include exact conversion transforms between the two spaces so legacy ``711-2A`` data can be resampled onto standard ``711-2B`` grids.
 
 .. _atlas_mni:
 
 MNI152
 ------
 
-Developed at the Montreal Neurological Institute (MNI) and through the International Consortium for Brain Mapping (ICBM) [4]_, **MNI152** is a standard population-averaged space used as a final output target in most modern preprocessing pipelines. 
-Although a lot of modern pipelines will register the images directly to MNI space, there are pre-made :term:`t4files <t4file>` that can convert between ``711-2B`` and ``MNI152``..
-
-.. rubric:: References
+Developed at the Montreal Neurological Institute (MNI) and through the International Consortium for Brain Mapping (ICBM) [4]_, **MNI152** is a standard population-averaged space used as the final output target in many modern preprocessing pipelines. While modern pipelines often register images directly to MNI space, 4dfp provides pre-computed :term:`t4files <t4file>` to convert between ``711-2B`` and ``MNI152``.
 
 .. rubric:: References
 
