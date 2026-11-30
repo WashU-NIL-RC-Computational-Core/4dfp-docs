@@ -145,7 +145,8 @@ Examples
 
       .. tab-item:: 🧠 Case 1: Structural Scan to Atlas Space
 
-         When resampling high-resolution images (such as a T1w MPRAGE) into atlas space, we can use the default :term:`Trilinear Interpolation`. Since the images are higher resolution, :term:`Trilinear Interpolation` will give us a good enough result while avoiding potential ringing along sharp tissue boundaries.
+         When resampling high-resolution images (such as a T1w MPRAGE) into atlas space, we can use the default :term:`Trilinear Interpolation`. 
+         Since the images are higher resolution, :term:`Trilinear Interpolation` will give us a good enough result while avoiding potential ringing along sharp tissue boundaries.
 
          .. card:: 📥 Input Data
             :class-card: sd-bg-light sd-border-1 mb-3
@@ -170,7 +171,7 @@ Examples
 
                .. code-block:: bash
 
-                  t4img_4dfp -O111
+                  t4img_4dfp SUBJ_MSC01_func01_mpr_to_7112B_111_t4 SUBJ_MSC01_func01_mpr -O111 SUBJ_MSC01_func01_mpr_111
 
                **2. Terminal Output:**
 
@@ -194,7 +195,7 @@ Examples
 
                .. code-block:: bash
 
-                  t4img_4dfp -OMNI152_T1_1mm
+                  t4img_4dfp SUBJ_MSC01_func01_mpr_to_MNI152_T1_1mm_t4 SUBJ_MSC01_func01_mpr -O$REFDIR/MNI152/MNI152_T1_1mm SUBJ_MSC01_func01_mpr_MNI_1mm
 
                **2. Terminal Output:**
 
@@ -202,8 +203,8 @@ Examples
                   :alt: Terminal output
                   :align: center
                   :width: 75%
-              
-              **3. Visual Comparison:**
+               
+               **3. Visual Comparison:**
 
                .. image:: /_static/tools/registration/t4img_4dfp/case1/cmd1/t4img_c1_result.png
                   :alt: Visual Compare
@@ -212,7 +213,8 @@ Examples
 
       .. tab-item:: 🎯 Case 2: Resampling a Binary Mask
 
-         When resampling masks, since the mask only has binary (1 or 0) intensities, we can use the :term:`Nearest-Neighbor Interpolation`. This interpolation method is the best for binary voxel intensities and will save us time due to its simplicity.
+         When resampling masks, since the mask only has binary (1 or 0) intensities, we can use the :term:`Nearest-Neighbor Interpolation`. 
+         This interpolation method is the best for binary voxel intensities and will save us time due to its simplicity.
          
          .. card:: 📥 Input Data
             :class-card: sd-bg-light sd-border-1 mb-3
@@ -228,36 +230,57 @@ Examples
 
          **1. Execute Command:**
 
-         In this example we are wanting to resample our mask from native space to the same space as its associated image; this will allow us to continue to use the mask against our data if it also has been resampled into the same space.
+         In this example we are wanting to resample our mask from native space to the same space as its associated image; 
+         this will allow us to continue to use the mask against our data.
 
          A couple of considerations:
           * We can use the mask on its respective image prior to resampling to avoid needing it post resampling.
           * We can use the same ``-O<outspace>`` that we used for the associated image's resampling and it will produce the same result.
 
+         Let's assume the mask's associated image is in 711-2B 3mm. We can use the ``-O333.0`` option to resample our mask onto that grid. 
+
          .. code-block:: bash
 
-            t4img_4dfp -n -O<outspace> 
+            t4img_4dfp SUBJ_MSC01_func01_mpr_brain_mask_to_7112b_333_t4 SUBJ_MSC01_func01_t2w_brain_mask -O333.0 -n
 
-         **2. Output Comparison (``-n`` vs. Default Trilinear):**
+         **2. Output:**
 
-         .. image:: /_static/tools/registration/t4img_4dfp/case2/t4img_c2_comparison.png
+         .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/errors/t4img_mask_with_n.png
             :alt: Comparison of mask resampled with -n versus default :term:`Trilinear Interpolation`
             :align: center
             :width: 80%
 
-      .. tab-item:: 🔄 Case 3: BOLD To Atlas (-s)
+      .. tab-item:: 🔄 Case 3: Using Spline (-s)
       
-         The native Midnight Scan Club BOLD images we are working with were captured at :math:`4\text{ mm}`, and for this example we want to transform and upsample them onto a :math:`2\text{ mm}` :ref:`711-2B <atlas_711-2b>` grid (``-O222``). Because we are upsampling coarse functional voxels onto a finer lattice, we enable :term:`Cubic Spline Interpolation` (``-s``) to reconstruct smooth sub-voxel contrast without excessive blurring. 
+         For this example we want to upsample our finalized image from :math:`3\text{ mm}` onto a :math:`2\text{ mm}` :ref:`711-2B <atlas_711-2b>` grid (``-O222``). 
+         Because we are upsampling coarse functional voxels onto a finer lattice, we can enable :term:`Cubic Spline Interpolation` (``-s``) to reconstruct smooth sub-voxel contrast without excessive blurring.
          
-         We also pass ``-N`` so that any target voxels falling outside the original scanner field of view are recorded as ``NaN`` rather than zero-padded.
+         We also pass ``-N`` so that any target voxels falling outside the original scanner field of view are recorded as ``NaN`` rather than zero.
 
          **1. Execute Command:**
 
          .. code-block:: bash
 
-            t4img_4dfp -s -N
+            t4img_4dfp ident_t4 SUBJ_MSC01_func01_b1_faln_dbnd_xr3d_uwrp_on_nl_MNI152_T1_3mm_avg -O222 -N -s SUBJ_MSC01_func01_b1_faln_dbnd_xr3d_uwrp_on_nl_MNI152_T1_3mm_avg_222
 
-        **2. Output Comparison (``-n`` vs. Default Trilinear):**
+        **2. Output Comparison:**
+
+         .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/errors/t4img_mask_with_n.png
+            :alt: Comparison of mask resampled with -n versus default :term:`Trilinear Interpolation`
+            :align: center
+            :width: 80%
+      
+      .. tab-item:: 🔄 Case 4: Resampling Multiple Images
+      
+         ``t4img_4dfp`` does not inherently have the capability to perform resample multiple images into multiple grids. In order to perform this, we will need to construct a simple script that will iterate through each instance.
+
+         **1. Execute Command:**
+
+         .. code-block:: bash
+
+            foreach ... t4img_4dfp -s -N
+
+        **2. Output:**
 
          .. image:: /_static/tools/registration/t4img_4dfp/case2/t4img_c2_comparison.png
             :alt: Comparison of mask resampled with -n versus default :term:`Trilinear Interpolation`
@@ -278,7 +301,7 @@ Examples
 
                .. code-block:: bash
 
-                  t4img_4dfp -O111 sub01_mpr sub01_mpr_to_711-2B_t4 sub01_mpr_111
+                  t4img_4dfp -OSUBJ_MSC01_func01_t2w SUBJ_MSC01_func01_anat_Grp1 SUBJ_MSC01_func01_anat_Grp1_to_SUBJ_MSC01_func01_t2w_t4
 
                **Error Output:**
 
@@ -286,7 +309,12 @@ Examples
 
                .. code-block:: text
 
-                  Error output
+                  get_4dfp_dimoe_quiet: SUBJ_MSC01_func01_anat_Grp1_to_SUBJ_MSC01_func01_t2w_t4 read error
+
+               .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/errors/t4img_wrong_order.png
+                  :alt: Missing -O
+                  :align: center
+                  :width: 80%
 
                .. admonition:: Resolution
                   :class: warning
@@ -332,7 +360,22 @@ Examples
 
                **Observed Behavior:**
 
-               The command succeeds, but default :term:`Trilinear Interpolation` averages neighboring integer labels along region boundaries into fractional values and drops all ``region names`` entries from the output ``.4dfp.ifh`` header.
+               The command succeeds, but default :term:`Trilinear Interpolation` has some small artifacting around the edges and drops all ``region names`` entries from the output ``.4dfp.ifh`` header.
+
+               .. grid:: 1 2 2 2
+                :gutter: 2
+
+                .. grid-item-card:: ❌ Without -n
+
+                  .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/errors/t4img_mask_without_n.png
+                      :alt: mask without n
+                      :align: center
+
+                .. grid-item-card:: ✅ With -n
+
+                  .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/errors/t4img_mask_with_n.png
+                      :alt: mask with n
+                      :align: center
 
                .. admonition:: Resolution
                   :class: warning

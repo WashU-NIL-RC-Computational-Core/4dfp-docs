@@ -211,7 +211,7 @@ Examples
 
          .. code-block:: bash
 
-            t4imgs_4dfp -z -O333.8 run_zmaps_list sub01_combined_zmap_333
+            t4imgs_4dfp -z -O333.0 run_zmaps_list sub01_combined_zmap_333
 
          **2. Visual Comparison:**
 
