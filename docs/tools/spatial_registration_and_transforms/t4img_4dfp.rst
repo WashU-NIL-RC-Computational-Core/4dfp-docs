@@ -17,7 +17,7 @@ Description
 Applies a spatial transformation matrix (:term:`t4file`) to resample a 3D or 4D :ref:`4dfp image<image_data>` into a target space or reference image grid [#wrapper]_. For timeseries, the same transform is applied to every frame.
 
 * **Resampling Multiple Inputs Into a Single Output (n:1):** If you need to combine multiple separate images into a single output, or require custom per-scan weights, frame/slice selection, or input masks, use :ref:`t4imgs_4dfp<t4imgs_4dfp>`.
-* **Resampling Multiple Inputs Into Multiple Outputs (n:n):** Neither ``t4img_4dfp`` nor :ref:`t4imgs_4dfp<t4imgs_4dfp>` outputs multiple separate files from a single command. To resample multiple images into their own output, run ``t4img_4dfp`` iteratively (see :ref:`t4img_examples`).
+* **Resampling Multiple Inputs Into Multiple Outputs (n:n):** Neither ``t4img_4dfp`` nor :ref:`t4imgs_4dfp<t4imgs_4dfp>` outputs multiple separate files from a single command. To resample multiple images into their own output, run ``t4img_4dfp`` iteratively.
 
 By default, ``t4img_4dfp`` defaults the output image name as ``<imgfile>t`` unless an ``<outfile>`` is provided. 
 Passing ``none`` for :term:`t4file` applies an identity transform, allowing grid resampling or orientation conversion without spatial rotation or translation.
@@ -270,23 +270,6 @@ Examples
             :align: center
             :width: 80%
       
-      .. tab-item:: 🔄 Case 4: Resampling Multiple Images
-      
-         ``t4img_4dfp`` does not inherently have the capability to perform resample multiple images into multiple grids. In order to perform this, we will need to construct a simple script that will iterate through each instance.
-
-         **1. Execute Command:**
-
-         .. code-block:: bash
-
-            foreach ... t4img_4dfp -s -N
-
-        **2. Output:**
-
-         .. image:: /_static/tools/registration/t4img_4dfp/case2/t4img_c2_comparison.png
-            :alt: Comparison of mask resampled with -n versus default :term:`Trilinear Interpolation`
-            :align: center
-            :width: 80%
-
       .. tab-item:: ⚠️ Common Errors
          :class-label: tab-error
 

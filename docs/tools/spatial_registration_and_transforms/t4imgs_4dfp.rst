@@ -225,6 +225,38 @@ Examples
 
          .. tab-set::
 
+            .. tab-item:: ❌ Image Does Not Exist
+               :class-label: tab-error
+
+               **Cause:** Misspelling or referencing a file that does not exist.
+
+               **Error Output:**
+
+               .. code-block:: text
+
+                  Getifh: SUBJ_MSC01_func01/SUBJ_MSC01_func01_mpr2.4dfp.ifh read error
+                  get_4dfp_dimoe_quiet: SUBJ_MSC01_func01/SUBJ_MSC01_func01_mpr2 read error
+
+               .. grid:: 1 2 2 2
+                  :gutter: 2
+
+                  .. grid-item-card:: ❌ Inlist
+
+                     .. image:: /_static/tools/spatial_registration_and_transforms/t4imgs_4dfp/errors/missing_file/t4imgs_missing_file_inlist.png
+                        :alt: inlist
+                        :align: center
+
+                  .. grid-item-card:: ❌ Terminal Output
+
+                     .. image:: /_static/tools/spatial_registration_and_transforms/t4imgs_4dfp/errors/missing_file/t4imgs_missing_file_terminal.png
+                        :alt: terminal
+                        :align: center
+
+               .. admonition:: Resolution
+                  :class: warning
+
+                  Always make sure you are referencing files that exist in the directory you are pointing to.
+
             .. tab-item:: ❌ Mask Dimension Mismatch
                :class-label: tab-error
 
@@ -232,16 +264,29 @@ Examples
 
                **Error Output:**
 
-               Note error here..
-
                .. code-block:: text
 
-                  Exact error in terminal
+                  t4imgs_4dfp: SUBJ_MSC01_func01/SUBJ_MSC01_func01_mpr_brain_mask.4dfp.img SUBJ_MSC01_func01/SUBJ_MSC01_func01_mpr.4dfp.img dimension mismatch
+
+               .. grid:: 1 2 2 2
+                  :gutter: 2
+
+                  .. grid-item-card:: ❌ Inlist
+
+                     .. image:: /_static/tools/spatial_registration_and_transforms/t4imgs_4dfp/errors/mismatch_mask/t4imgs_mismatch_mask_inlist.png
+                        :alt: inlist
+                        :align: center
+
+                  .. grid-item-card:: ❌ Terminal Output
+
+                     .. image:: /_static/tools/spatial_registration_and_transforms/t4imgs_4dfp/errors/mismatch_mask/t4imgs_mismatch_mask_terminal.png
+                        :alt: terminal
+                        :align: center
 
                .. admonition:: Resolution
                   :class: warning
 
-                  Ensure every ``mask=`` file in ``<inlist>`` is in the **same native space and grid** as its respective ``<imgfile>``.
+                  Make sure every ``mask=`` file in ``<inlist>`` is in the **same native space and grid** as its respective ``<imgfile>``.
 
             .. tab-item:: ❌ Spaces Around ``=`` in List (Silent Failure)
                :class-label: tab-error
@@ -250,9 +295,24 @@ Examples
 
                **Observed Behavior:**
 
-               Add observed behavior
+               With a space between "weight" and "0.5", ``t4imgs`` will skip that parameter as if it does not exist.
+
+               .. grid:: 1 2 2 2
+                  :gutter: 2
+
+                  .. grid-item-card:: ❌ Inlist
+
+                     .. image:: /_static/tools/spatial_registration_and_transforms/t4imgs_4dfp/errors/space_in_equal/t4imgs_space_in_equal_inlist.png
+                        :alt: inlist
+                        :align: center
+
+                  .. grid-item-card:: ❌ Terminal Output
+
+                     .. image:: /_static/tools/spatial_registration_and_transforms/t4imgs_4dfp/errors/space_in_equal/t4imgs_space_in_equal_terminal.png
+                        :alt: terminal
+                        :align: center
 
                .. admonition:: Resolution
                   :class: warning
 
-                  Always write ``key=value`` tokens without spaces around ``=``, and confirm in the terminal log that each expected ``t4file=`` and ``maskfile=`` prints correctly.
+                  Always make sure there are no spaces within the ``var=value`` pairs.
