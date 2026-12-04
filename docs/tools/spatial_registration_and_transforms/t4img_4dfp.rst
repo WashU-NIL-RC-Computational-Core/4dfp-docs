@@ -152,23 +152,23 @@ Examples
             :class-card: sd-bg-light sd-border-1 mb-3
 
             .. grid:: 1 2 2 2
-                  :gutter: 2
+               :gutter: 2
 
-                  .. grid-item-card:: 🧠 Input
+               .. grid-item-card:: 🧠 Input
 
-                     .. div:: card-help-top-right
+                  .. div:: card-help-top-right
 
-                        :card-help:`Masked using maskimg_4dfp for better visualization.`
+                     :card-help:`Masked using maskimg_4dfp for better visualization.`
 
-                     .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case1/t4img_c1_input.png
-                        :alt: input
-                        :align: center
+                  .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case1/t4img_c1_input.png
+                     :alt: input
+                     :align: center
 
-                  .. grid-item-card:: 📄 IFH
+               .. grid-item-card:: 📄 IFH
 
-                     .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case1/t4img_c1_input_ifh.png
-                        :alt: inlist
-                        :align: center
+                  .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case1/t4img_c1_input_ifh.png
+                     :alt: inlist
+                     :align: center
 
          .. tab-set::
 
@@ -185,19 +185,19 @@ Examples
                **2. Output:**
 
                .. grid:: 1 2 2 2
-                     :gutter: 2
+                  :gutter: 2
 
-                     .. grid-item-card:: 💻 Terminal
+                  .. grid-item-card:: 💻 Terminal
 
-                        .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case1/cmd1/t4img_c1_cmd1_terminal.png
-                           :alt: Terminal output
-                           :align: center
+                     .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case1/cmd1/t4img_c1_cmd1_terminal.png
+                        :alt: Terminal output
+                        :align: center
 
-                     .. grid-item-card:: 📄 IFH
+                  .. grid-item-card:: 📄 IFH
 
-                        .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case1/cmd1/t4img_c1_cmd1_ifh.png
-                           :alt: ifh
-                           :align: center
+                     .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case1/cmd1/t4img_c1_cmd1_ifh.png
+                        :alt: ifh
+                        :align: center
 
                **3. Visualization:**
 
@@ -257,19 +257,19 @@ Examples
             :class-card: sd-bg-light sd-border-1 mb-3
 
             .. grid:: 1 2 2 2
-                  :gutter: 2
+               :gutter: 2
 
-                  .. grid-item-card:: 🧠 Input
+               .. grid-item-card:: 🧠 Input
 
-                     .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case2/t4img_c2_input.png
-                        :alt: input
-                        :align: center
+                  .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case2/t4img_c2_input.png
+                     :alt: input
+                     :align: center
 
-                  .. grid-item-card:: 📄 IFH
+               .. grid-item-card:: 📄 IFH
 
-                     .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case2/t4img_c2_input_ifh.png
-                        :alt: inlist
-                        :align: center
+                  .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case2/t4img_c2_input_ifh.png
+                     :alt: inlist
+                     :align: center
 
          **1. Execute Command:**
 
@@ -325,7 +325,7 @@ Examples
             :class-card: sd-bg-light sd-border-1 mb-3
 
             .. grid:: 1 2 2 2
-                  :gutter: 2
+               :gutter: 2
 
                .. grid-item-card:: 🧠 Input
 
