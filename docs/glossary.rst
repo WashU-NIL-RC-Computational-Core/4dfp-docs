@@ -115,3 +115,6 @@ Glossary
    
    Trilinear Interpolation
       Maps each target voxel back to the source grid and calculates a distance-weighted average of the **8 surrounding source voxel centers** (a 2 × 2 × 2 neighborhood), giving higher weight to closer voxels. It is fast and strictly bounded (never creates artificial intensity spikes or dips).
+
+   $REFDIR
+      Global variable that holds the directory location of common atlases and transformations.

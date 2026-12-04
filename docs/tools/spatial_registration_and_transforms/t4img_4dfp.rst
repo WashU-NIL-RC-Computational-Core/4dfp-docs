@@ -19,7 +19,7 @@ Applies a spatial transformation matrix (:term:`t4file`) to resample a 3D or 4D 
 * **Resampling Multiple Inputs Into a Single Output (n:1):** If you need to combine multiple separate images into a single output, or require custom per-scan weights, frame/slice selection, or input masks, use :ref:`t4imgs_4dfp<t4imgs_4dfp>`.
 * **Resampling Multiple Inputs Into Multiple Outputs (n:n):** Neither ``t4img_4dfp`` nor :ref:`t4imgs_4dfp<t4imgs_4dfp>` outputs multiple separate files from a single command. To resample multiple images into their own output, run ``t4img_4dfp`` iteratively.
 
-By default, ``t4img_4dfp`` defaults the output image name as ``<imgfile>t`` unless an ``<outfile>`` is provided. 
+If ``<outfile>`` is omitted, ``t4img_4dfp`` names the output ``<imgfile>t``. 
 Passing ``none`` for :term:`t4file` applies an identity transform, allowing grid resampling or orientation conversion without spatial rotation or translation.
 
 .. note::
@@ -95,7 +95,7 @@ The numeric shortcuts hardcode axial (``orientation = 2``) grids specifically fo
 
 **2. Reference Image Grids (``-O<outspace>``)**
 
-Passing the root name of any existing :ref:`4dfp image<image_data>` copies its exact matrix dimensions, voxel size, center, and orientation from the :ref:`interfile_header` header. Choose ``-O<outspace>`` when resampling into:
+Passing the root name of any existing :ref:`4dfp image<image_data>` copies its exact matrix dimensions, voxel size, center, and orientation from the :ref:`interfile_header`. Choose ``-O<outspace>`` when resampling into:
 
 - **A participant's native scan** (e.g., resampling a BOLD run onto that participant's native T1w grid).
 - **A custom or study-specific template** (e.g., a cohort-averaged anatomical image).
@@ -131,7 +131,7 @@ Both ``t4img_4dfp`` and :ref:`t4imgs_4dfp<t4imgs_4dfp>` can use 3 interpolation 
 
 .. note::
    * **ROI Region Names (``-n``)**: :term:`Trilinear Interpolation` and :term:`Cubic Spline Interpolation` drop ROI region names from the output :ref:`interfile_header`. Nearest-Neighbor copies those names to the output :ref:`interfile_header` so anatomical labels stay intact.
-   * **Using -s & -n Together**: ``-s`` and ``-n`` are not intended to be used together. Using them both together can lead to inaccurate results. It is best to avoid combining them.
+   * **Using -s & -n Together**: ``-s`` and ``-n`` are not intended to be used together. It is best to avoid combining these flags to avoid inaccurate results.
 
 .. _t4img_examples:
 
@@ -146,20 +146,29 @@ Examples
       .. tab-item:: 🧠 Case 1: Structural Scan to Atlas Space
 
          When resampling high-resolution images (such as a T1w MPRAGE) into atlas space, we can use the default :term:`Trilinear Interpolation`. 
-         Since the images are higher resolution, :term:`Trilinear Interpolation` will give us a good enough result while avoiding potential ringing along sharp tissue boundaries.
+         Since the images are higher resolution, :term:`Trilinear Interpolation` will preserve anatomical detail while avoiding potential ringing along sharp tissue boundaries.
 
          .. card:: 📥 Input Data
             :class-card: sd-bg-light sd-border-1 mb-3
 
-            .. div:: card-help-top-right
+            .. grid:: 1 2 2 2
+                  :gutter: 2
 
-               :card-help:`Every 4dfp volume requires both its binary .4dfp.img file and its ASCII .4dfp.ifh header in the same directory.`
+                  .. grid-item-card:: 🧠 Input
 
+                     .. div:: card-help-top-right
 
-            .. image:: /_static/tools/registration/t4img_4dfp/case1/t4img_c1_input_files.png
-               :alt: Directory listing showing sub01_mpr.4dfp.img, sub01_mpr.4dfp.ifh, and t4 file
-               :align: center
-               :width: 80%
+                        :card-help:`Masked using maskimg_4dfp for better visualization.`
+
+                     .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case1/t4img_c1_input.png
+                        :alt: input
+                        :align: center
+
+                  .. grid-item-card:: 📄 IFH
+
+                     .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case1/t4img_c1_input_ifh.png
+                        :alt: inlist
+                        :align: center
 
          .. tab-set::
 
@@ -173,100 +182,194 @@ Examples
 
                   t4img_4dfp SUBJ_MSC01_func01_mpr_to_7112B_111_t4 SUBJ_MSC01_func01_mpr -O111 SUBJ_MSC01_func01_mpr_111
 
-               **2. Terminal Output:**
+               **2. Output:**
 
-               .. image:: /_static/tools/registration/t4img_4dfp/case1/cmd1/t4img_c1_terminal.png
-                  :alt: Terminal output
-                  :align: center
-                  :width: 75%
+               .. grid:: 1 2 2 2
+                     :gutter: 2
 
-               **3. Visual Comparison:**
+                     .. grid-item-card:: 💻 Terminal
 
-               .. image:: /_static/tools/registration/t4img_4dfp/case1/cmd1/t4img_c1_result.png
-                  :alt: Visual Compare
+                        .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case1/cmd1/t4img_c1_cmd1_terminal.png
+                           :alt: Terminal output
+                           :align: center
+
+                     .. grid-item-card:: 📄 IFH
+
+                        .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case1/cmd1/t4img_c1_cmd1_ifh.png
+                           :alt: ifh
+                           :align: center
+
+               **3. Visualization:**
+
+               .. div:: card-help-top-right
+
+                  :card-help:`Masked using maskimg_4dfp for better visualization.`
+
+               .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case1/cmd1/t4img_c1_cmd1_output.png
+                  :alt: Comparison
                   :align: center
                   :width: 80%
 
             .. tab-item:: ⚡ MNI152 Reference Grid (-O<outspace>)
 
-               If we instead want to transform our image into :ref:`MNI152 <atlas_mni>` space (or into a participant's native scan), pass the target template's root name to ``-O``.
+               If we instead want to transform our image into :ref:`MNI152 <atlas_mni>` space (or into a participant's native scan), pass the target template's root name to ``-O``. In this case, we are going to MNI152 space using an atlas from :term:`$REFDIR`.
 
                **1. Execute Command:**
 
                .. code-block:: bash
 
-                  t4img_4dfp SUBJ_MSC01_func01_mpr_to_MNI152_T1_1mm_t4 SUBJ_MSC01_func01_mpr -O$REFDIR/MNI152/MNI152_T1_1mm SUBJ_MSC01_func01_mpr_MNI_1mm
+                  t4img_4dfp SUBJ_MSC01_func01_mpr_to_MNI152_T1_1mm_t4 SUBJ_MSC01_func01_mpr SUBJ_MSC01_func01_mpr_MNI152_1mm -O$REFDIR/MNI152/MNI152_T1_1mm
 
-               **2. Terminal Output:**
+               **2. Output:**
 
-               .. image:: /_static/tools/registration/t4img_4dfp/case1/cmd2/t4img_c1_mni_terminal.png
-                  :alt: Terminal output
-                  :align: center
-                  :width: 75%
-               
-               **3. Visual Comparison:**
+               .. grid:: 1 2 2 2
+                     :gutter: 2
 
-               .. image:: /_static/tools/registration/t4img_4dfp/case1/cmd1/t4img_c1_result.png
-                  :alt: Visual Compare
+                     .. grid-item-card:: 💻 Terminal
+
+                        .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case1/cmd2/t4img_c1_cmd2_terminal.png
+                           :alt: Terminal output
+                           :align: center
+
+                     .. grid-item-card:: 📄 IFH
+
+                        .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case1/cmd2/t4img_c1_cmd2_ifh.png
+                           :alt: ifh
+                           :align: center
+
+               **3. Visualization:**
+
+               .. div:: card-help-top-right
+
+                  :card-help:`Masked using maskimg_4dfp for better visualization.`
+
+               .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case1/cmd2/t4img_c1_cmd2_output.png
+                  :alt: Comparison
                   :align: center
                   :width: 80%
 
       .. tab-item:: 🎯 Case 2: Resampling a Binary Mask
 
          When resampling masks, since the mask only has binary (1 or 0) intensities, we can use the :term:`Nearest-Neighbor Interpolation`. 
-         This interpolation method is the best for binary voxel intensities and will save us time due to its simplicity.
+         This interpolation method is the best for binary voxel intensities and will avoid fractional intensities on the edges.
          
          .. card:: 📥 Input Data
             :class-card: sd-bg-light sd-border-1 mb-3
 
-            .. div:: card-help-top-right
+            .. grid:: 1 2 2 2
+                  :gutter: 2
 
-               :card-help:`Inspect your input .4dfp.ifh file for "region names :=" entries if downstream tools like FIDL rely on anatomical labels.`
+                  .. grid-item-card:: 🧠 Input
 
-            .. image:: /_static/tools/registration/t4img_4dfp/case2/t4img_c2_input_ifh.png
-               :alt: Input mask
-               :align: center
-               :width: 80%
+                     .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case2/t4img_c2_input.png
+                        :alt: input
+                        :align: center
+
+                  .. grid-item-card:: 📄 IFH
+
+                     .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case2/t4img_c2_input_ifh.png
+                        :alt: inlist
+                        :align: center
 
          **1. Execute Command:**
 
-         In this example we are wanting to resample our mask from native space to the same space as its associated image; 
+         In this example, we resample our mask from native space to the same space as its associated image; 
          this will allow us to continue to use the mask against our data.
 
          A couple of considerations:
           * We can use the mask on its respective image prior to resampling to avoid needing it post resampling.
           * We can use the same ``-O<outspace>`` that we used for the associated image's resampling and it will produce the same result.
 
-         Let's assume the mask's associated image is in 711-2B 3mm. We can use the ``-O333.0`` option to resample our mask onto that grid. 
+         Let's assume the mask's associated image is in :ref:`MNI152 <atlas_mni>` space. We can use ``-O$REFDIR/MNI152/MNI152_T1_1mm`` to resample our mask onto that grid.
 
          .. code-block:: bash
 
-            t4img_4dfp SUBJ_MSC01_func01_mpr_brain_mask_to_7112b_333_t4 SUBJ_MSC01_func01_t2w_brain_mask -O333.0 -n
+            t4img_4dfp SUBJ_MSC01_func01_mpr_to_MNI152_T1_1mm_t4 SUBJ_MSC01_func01_mpr_brain_mask SUBJ_MSC01_func01_mpr_brain_mask_MNI152_111 -n -O$REFDIR/MNI152/MNI152_T1_1mm
 
          **2. Output:**
 
-         .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/errors/t4img_mask_with_n.png
-            :alt: Comparison of mask resampled with -n versus default :term:`Trilinear Interpolation`
+         .. grid:: 1 2 2 2
+               :gutter: 2
+
+               .. grid-item-card:: 💻 Terminal
+
+                  .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case2/cmd1/t4img_c2_cmd1_terminal.png
+                     :alt: Terminal output
+                     :align: center
+
+               .. grid-item-card:: 📄 IFH
+
+                  .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case2/cmd1/t4img_c2_cmd1_ifh.png
+                     :alt: ifh
+                     :align: center
+
+         **3. Visualization:**
+
+         .. div:: card-help-top-right
+
+            :card-help:`Masked using maskimg_4dfp for better visualization.`
+
+         .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case2/cmd1/t4img_c2_cmd1_output.png
+            :alt: Comparison
             :align: center
             :width: 80%
 
       .. tab-item:: 🔄 Case 3: Using Spline (-s)
       
-         For this example we want to upsample our finalized image from :math:`3\text{ mm}` onto a :math:`2\text{ mm}` :ref:`711-2B <atlas_711-2b>` grid (``-O222``). 
+         For this example we want to upsample our finalized image from :math:`3\text{ mm}` onto a :math:`2\text{ mm}` :ref:`MNI152 <atlas_mni>` grid. 
          Because we are upsampling coarse functional voxels onto a finer lattice, we can enable :term:`Cubic Spline Interpolation` (``-s``) to reconstruct smooth sub-voxel contrast without excessive blurring.
          
          We also pass ``-N`` so that any target voxels falling outside the original scanner field of view are recorded as ``NaN`` rather than zero.
+
+         .. card:: 📥 Input Data
+            :class-card: sd-bg-light sd-border-1 mb-3
+
+            .. grid:: 1 2 2 2
+                  :gutter: 2
+
+               .. grid-item-card:: 🧠 Input
+
+                  .. div:: card-help-top-right
+
+                     :card-help:`Masked using maskimg_4dfp for better visualization.`
+
+                  .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case3/t4img_c3_input.png
+                     :alt: input
+                     :align: center
+
+               .. grid-item-card:: 📄 IFH
+
+                  .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case3/t4img_c3_input_ifh.png
+                     :alt: inlist
+                     :align: center
 
          **1. Execute Command:**
 
          .. code-block:: bash
 
-            t4img_4dfp ident_t4 SUBJ_MSC01_func01_b1_faln_dbnd_xr3d_uwrp_on_nl_MNI152_T1_3mm_avg -O222 -N -s SUBJ_MSC01_func01_b1_faln_dbnd_xr3d_uwrp_on_nl_MNI152_T1_3mm_avg_222
+            t4img_4dfp ident_t4 SUBJ_MSC01_func01_faln_dbnd_xr3d_uwrp_on_nl_MNI152_T1_3mm_bpss_resid_b30_sd1 SUBJ_MSC01_func01_faln_dbnd_xr3d_uwrp_on_nl_MNI152_T1_3mm_bpss_resid_b30_sd1_MNI152_T1_2mm -N -s -O$REFDIR/MNI152/MNI152_T1_2mm
 
-        **2. Output Comparison:**
+        **2. Output:**
 
-         .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/errors/t4img_mask_with_n.png
-            :alt: Comparison of mask resampled with -n versus default :term:`Trilinear Interpolation`
+         .. grid:: 1 2 2 2
+               :gutter: 2
+
+               .. grid-item-card:: 💻 Terminal
+
+                  .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case3/cmd1/t4img_c3_cmd1_terminal.png
+                     :alt: Terminal output
+                     :align: center
+
+               .. grid-item-card:: 📄 IFH
+
+                  .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case3/cmd1/t4img_c3_cmd1_ifh.png
+                     :alt: ifh
+                     :align: center
+
+         **3. Visualization:**
+
+         .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case3/cmd1/t4img_c3_cmd1_output.png
+            :alt: Comparison
             :align: center
             :width: 80%
       
@@ -288,14 +391,14 @@ Examples
 
                **Error Output:**
 
-               Because ``sub01_mpr_to_711-2B_t4`` is in the second positional slot (``<imgfile>``), ``t4imgs_4dfp`` attempts to open it as a 4dfp volume:
+               Because ``SUBJ_MSC01_func01_anat_Grp1_to_SUBJ_MSC01_func01_t2w_t4`` is in the second positional slot (``<imgfile>``), ``t4imgs_4dfp`` attempts to open it as a 4dfp volume:
 
                .. code-block:: text
 
                   get_4dfp_dimoe_quiet: SUBJ_MSC01_func01_anat_Grp1_to_SUBJ_MSC01_func01_t2w_t4 read error
 
                .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/errors/t4img_wrong_order.png
-                  :alt: Missing -O
+                  :alt: wrong order
                   :align: center
                   :width: 80%
 
@@ -367,4 +470,4 @@ Examples
 
 .. rubric:: Footnotes
 
-.. [#wrapper] ``t4img_4dfp`` is a C-shell wrapper around :ref:`t4imgs_4dfp`. It automates single-file transformations by generating a temporary one-line input list, invoking ``t4imgs_4dfp``.
+.. [#wrapper] ``t4img_4dfp`` is a C-shell wrapper around :ref:`t4imgs_4dfp`. It automates single-file transformations by generating a temporary one-line input list invoking ``t4imgs_4dfp``.

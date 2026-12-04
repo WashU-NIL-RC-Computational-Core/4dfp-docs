@@ -27,8 +27,8 @@ If you would like to resample each image into its own ``<outfile>``, please use 
 .. rubric:: Key Capabilities
 
 - **Group Templates & Multi-Scan Averaging**: The ``<inlist>`` list of inputs allows users to build study-specific templates across participants or average repeated acquisitions from the same session in a single pass.
-- **Weighted & Coverage-Aware Averaging**: ``weight=`` is a custom value that sets how much each images will contribute to the output while normalizing overlapping voxels from valid images.
-- **Pre-Interpolation Masking & End-Slice Trimming**: Prior to resampling, ``mask=`` excludes non-brain tissue while ``slices=`` omits corrupted end-slices. Currently unavailable in :ref:`t4img_4dfp<t4img_4dfp>`
+- **Weighted & Coverage-Aware Averaging**: ``weight=`` is a custom value that sets how much each image contributes to the output while normalizing overlapping voxels from valid images.
+- **Pre-Interpolation Masking & End-Slice Trimming**: Prior to resampling, ``mask=`` excludes non-brain tissue while ``slices=`` omits corrupted end-slices. Currently unavailable in :ref:`t4img_4dfp<t4img_4dfp>`.
 
 .. _t4imgs_inlist:
 
@@ -54,13 +54,13 @@ If you would like to resample each image into its own ``<outfile>``, please use 
    Native-space mask matching ``<imgfile>``'s grid. Voxels where ``mask <= 0.0`` are excluded prior to resampling.
 
 ``scale=<float>``
-   Multiplies all voxel intensities in this image by a constant factor (defaults to ``1.0``), this value is also multiplied with any intensity scale factor from the ``t4file`` (unless ``-n`` is used).
+   Multiplies all voxel intensities in this image by a constant factor (defaults to ``1.0``). This value is also multiplied with any intensity scale factor from the ``t4file`` (unless ``-n`` is used).
 
 ``weight=<float>``
    Relative weight (or contribution) of this image in the weighted average (defaults to ``1.0``).
 
 ``slices=<low>to<high>``
-   Keeps only slices ``<low>`` through ``<high>`` (``slices=3to28``), excludes outer slices prior to resampling.
+   Keeps only slices ``<low>`` through ``<high>`` (``slices=3to28``) and excludes outer slices prior to resampling.
 
 Usage
 -----
@@ -76,7 +76,7 @@ Usage
    - - ``-N``
      - Assigns ``NaN`` instead of ``0.0`` to output voxels with no valid input (out-of-FOV or masked).
    - - ``-n``
-     - Uses :term:`Nearest-Neighbor Interpolation` (ignores intensity scaling within the t4file).
+     - Uses :term:`Nearest-Neighbor Interpolation` (ignores intensity scaling within the :term:`t4file`).
    - - ``-R``
      - Suppresses creation of the :ref:`rec_file`.
    - - ``-s``
@@ -103,51 +103,65 @@ Examples
 
       .. tab-item:: 🧠 Case 1: Multi-Scan Anatomical Average
 
-          When resampling multiple high-resolution images (such as a T1w MPRAGE) into atlas space, we can use the :term:`Trilinear Interpolation` to resample and average multiple structural acquisitions directly into target space in a single pass.
+         In this example, we are averaging all of this participant's MPRAGE (T1w) images to create a native space atlas. When resampling multiple high-resolution images, we can use :term:`Trilinear Interpolation` to resample and average multiple structural acquisitions directly into target space in a single pass.
+
+         We set ``-O<outspace>`` to one of the participant's input images and align all of the subsequent images to that image in order to create the native space atlas.
 
          .. card:: 📥 Input Data
             :class-card: sd-bg-light sd-border-1 mb-3
 
-            .. div:: card-help-top-right
-
-               :card-help:`Every image listed in your inlist file must have both its .4dfp.img and .4dfp.ifh files in the specified path.`
-
-            ``mpr_inlist`` to relate our images with their corresponding :term:`t4file`
+            ``mpr_inlist``
 
             .. code-block:: text
 
-               # mpr_inlist
-               sub01_mpr1 t4=sub01_mpr1_to_711-2B_t4
-               sub01_mpr2 t4=sub01_mpr2_to_711-2B_t4
-
-            .. image:: /_static/tools/registration/t4imgs_4dfp/case1/t4imgs_c1_input_files.png
-               :alt: Directory listing showing mpr_inlist, MPRAGE 4dfp pairs, and t4 files
-               :align: center
-               :width: 80%
+               SUBJ_MSC01_func01/SUBJ_MSC01_func01_mpr
+               SUBJ_MSC01_func02/SUBJ_MSC01_func02_mpr t4=SUBJ_MSC01_func02/SUBJ_MSC01_func02_mpr_to_SUBJ_MSC01_func01_mpr_t4
+               SUBJ_MSC01_func03/SUBJ_MSC01_func03_mpr t4=SUBJ_MSC01_func03/SUBJ_MSC01_func03_mpr_to_SUBJ_MSC01_func01_mpr_t4
+               SUBJ_MSC01_func04/SUBJ_MSC01_func04_mpr t4=SUBJ_MSC01_func04/SUBJ_MSC01_func04_mpr_to_SUBJ_MSC01_func01_mpr_t4
+               SUBJ_MSC01_func05/SUBJ_MSC01_func05_mpr t4=SUBJ_MSC01_func05/SUBJ_MSC01_func05_mpr_to_SUBJ_MSC01_func01_mpr_t4
+               SUBJ_MSC01_func06/SUBJ_MSC01_func06_mpr t4=SUBJ_MSC01_func06/SUBJ_MSC01_func06_mpr_to_SUBJ_MSC01_func01_mpr_t4
+               SUBJ_MSC01_func07/SUBJ_MSC01_func07_mpr t4=SUBJ_MSC01_func07/SUBJ_MSC01_func07_mpr_to_SUBJ_MSC01_func01_mpr_t4
+               SUBJ_MSC01_func08/SUBJ_MSC01_func08_mpr t4=SUBJ_MSC01_func08/SUBJ_MSC01_func08_mpr_to_SUBJ_MSC01_func01_mpr_t4
+               SUBJ_MSC01_func09/SUBJ_MSC01_func09_mpr t4=SUBJ_MSC01_func09/SUBJ_MSC01_func09_mpr_to_SUBJ_MSC01_func01_mpr_t4
+               SUBJ_MSC01_func10/SUBJ_MSC01_func10_mpr t4=SUBJ_MSC01_func10/SUBJ_MSC01_func10_mpr_to_SUBJ_MSC01_func01_mpr_t4
 
          **1. Execute Command:**
 
          .. code-block:: bash
 
-            t4imgs_4dfp -O111 inlist sub01_mpr_avg_111
+            t4imgs_4dfp mpr_inlist -OSUBJ_MSC01_func01/SUBJ_MSC01_func01_mpr SUBJ_MSC01_combined_mpr
 
-         **2. Terminal Output:**
+         **2. Output:**
 
-         .. image:: /_static/tools/registration/t4imgs_4dfp/case1/cmd1/t4imgs_c1_terminal.png
-            :alt: Terminal output
-            :align: center
-            :width: 75%
+         .. grid:: 1 2 2 2
+                :gutter: 2
 
-         **3. Visual Comparison:**
+                .. grid-item-card:: 💻 Terminal
 
-         .. image:: /_static/tools/registration/t4imgs_4dfp/case1/cmd1/t4imgs_c1_result.png
+                  .. image:: /_static/tools/spatial_registration_and_transforms/t4imgs_4dfp/case1/cmd1/t4imgs_c1_cmd1_terminal.png
+                     :alt: Terminal output
+                     :align: center
+
+                .. grid-item-card:: 📄 IFH
+
+                  .. image:: /_static/tools/spatial_registration_and_transforms/t4imgs_4dfp/case1/cmd1/t4imgs_c1_cmd1_ifh.png
+                     :alt: ifh
+                     :align: center
+
+         **3. Visualization:**
+
+         .. image:: /_static/tools/spatial_registration_and_transforms/t4imgs_4dfp/case1/cmd1/t4imgs_c1_cmd1_output.png
             :alt: Comparison
             :align: center
             :width: 80%
 
-      .. tab-item:: 📈 Case 2: Weighted Functional Average (-s)
+      .. tab-item:: 📈 Case 2: Weighted Average MPRAGE With Spline
 
-        The native Midnight Scan Club BOLD runs we are working with were captured at :math:`4\text{ mm}` across multiple sessions with slightly different global signal baselines and usable frame counts. For this example, we want to transform, intensity-normalize, and compute a weighted average of those runs onto a :math:`2\text{ mm}` :ref:`711-2B <atlas_711-2b>` grid (``-O222``) in a single pass. We enable 3D cubic spline interpolation (``-s``) to preserve sub-voxel contrast during upsampling and pass ``-N`` so out-of-FOV voxels are excluded as ``NaN`` rather than zero-padded.
+         In this example, we are averaging all of this participant's MPRAGE (T1w) images to create a native space atlas, similar to case 1. This example seeks to control how much each input image contributes to the final average brain by using the ``weight=`` and ``scale=`` options in the ``<inlist>``. We are also utilizing the ``-s`` option to perform spline interpolation. 
+        
+         Since the resulting image is high resolution, it will be difficult to really see the difference between spline and trilinear interpolation. Running both interpolation methods and overlaying them may showcase the differences a little better, but trial and error will need to be exhibited to find the best option.
+
+         Similar to case 1, we are aligning all of the images together and keeping them in native space.
 
          .. card:: 📥 Input Data
             :class-card: sd-bg-light sd-border-1 mb-3
@@ -156,54 +170,65 @@ Examples
 
                :card-help:`weight= scales both the sum and normalization denominator; scale= adjusts intensity amplitude only.`
 
-            First, define the input runs, transforms, and per-run ``weight`` and ``scale`` factors in a plain-text list file (``msc01_bold_runs_list``):
+            First, define the input runs, transforms, and per-run ``weight`` and ``scale`` factors in a plain-text list file (``mpr_inlist_with_weight_and_scale``):
 
             .. code-block:: text
 
-               sub-MSC01_ses-01_bold_4mm t4=sub-MSC01_ses-01_bold_to_711-2b_t4 weight=1.00 scale=0.98 mask=sub-MSC01_ses-01_bold_4mm_mask
-               sub-MSC01_ses-02_bold_4mm t4=sub-MSC01_ses-02_bold_to_711-2b_t4 weight=0.85 scale=1.03 mask=sub-MSC01_ses-02_bold_4mm_mask
-               sub-MSC01_ses-03_bold_4mm t4=sub-MSC01_ses-03_bold_to_711-2b_t4 weight=1.15 scale=0.99 mask=sub-MSC01_ses-03_bold_4mm_mask
-
-            .. image:: /_static/tools/registration/t4imgs_4dfp/case2/t4imgs_c2_input_list.png
-               :alt: List file
-               :align: center
-               :width: 80%
-
+               SUBJ_MSC01_func01/SUBJ_MSC01_func01_mpr weight=1.12 scale=0.98
+               SUBJ_MSC01_func02/SUBJ_MSC01_func02_mpr t4=SUBJ_MSC01_func02/SUBJ_MSC01_func02_mpr_to_SUBJ_MSC01_func01_mpr_t4 weight=1.10 scale=1.02
+               SUBJ_MSC01_func03/SUBJ_MSC01_func03_mpr t4=SUBJ_MSC01_func03/SUBJ_MSC01_func03_mpr_to_SUBJ_MSC01_func01_mpr_t4 weight=1.06 scale=0.75
+               SUBJ_MSC01_func04/SUBJ_MSC01_func04_mpr t4=SUBJ_MSC01_func04/SUBJ_MSC01_func04_mpr_to_SUBJ_MSC01_func01_mpr_t4 weight=0.75 scale=1.02
+               SUBJ_MSC01_func05/SUBJ_MSC01_func05_mpr t4=SUBJ_MSC01_func05/SUBJ_MSC01_func05_mpr_to_SUBJ_MSC01_func01_mpr_t4 weight=0.50 scale=1.04
+               SUBJ_MSC01_func06/SUBJ_MSC01_func06_mpr t4=SUBJ_MSC01_func06/SUBJ_MSC01_func06_mpr_to_SUBJ_MSC01_func01_mpr_t4 weight=0.85 scale=1.00
+               SUBJ_MSC01_func07/SUBJ_MSC01_func07_mpr t4=SUBJ_MSC01_func07/SUBJ_MSC01_func07_mpr_to_SUBJ_MSC01_func01_mpr_t4 weight=1.20 scale=0.96
+               SUBJ_MSC01_func08/SUBJ_MSC01_func08_mpr t4=SUBJ_MSC01_func08/SUBJ_MSC01_func08_mpr_to_SUBJ_MSC01_func01_mpr_t4 weight=1.15 scale=0.97
+               SUBJ_MSC01_func09/SUBJ_MSC01_func09_mpr t4=SUBJ_MSC01_func09/SUBJ_MSC01_func09_mpr_to_SUBJ_MSC01_func01_mpr_t4 weight=1.03 scale=0.93
+               SUBJ_MSC01_func10/SUBJ_MSC01_func10_mpr t4=SUBJ_MSC01_func10/SUBJ_MSC01_func10_mpr_to_SUBJ_MSC01_func01_mpr_t4 weight=0.90 scale=0.92
+         
          **1. Execute Command:**
 
          .. code-block:: bash
 
-            t4imgs_4dfp msc01_bold_runs_list sub-MSC01_bold_weighted_222 -O222 -s -N
+            t4imgs_4dfp mpr_inlist_with_weight_and_scale -OSUBJ_MSC01_func01/SUBJ_MSC01_func01_mpr SUBJ_MSC01_combined_mpr_with_weight_and_scale -s -N
 
-         **2. Terminal Output & Visual Result:**
+         **2. Output:**
 
-         .. image:: /_static/tools/registration/t4imgs_4dfp/case2/t4imgs_c2_result.png
-            :alt: Terminal log of scale and weight parameters and visual comparison of cubic spline vs linear resampling
+         .. grid:: 1 2 2 2
+                :gutter: 2
+
+                .. grid-item-card:: 💻 Terminal
+
+                  .. image:: /_static/tools/spatial_registration_and_transforms/t4imgs_4dfp/case2/cmd1/t4imgs_c2_cmd1_terminal.png
+                     :alt: Terminal output
+                     :align: center
+
+                .. grid-item-card:: 📄 IFH
+
+                  .. image:: /_static/tools/spatial_registration_and_transforms/t4imgs_4dfp/case2/cmd1/t4imgs_c2_cmd1_ifh.png
+                     :alt: ifh
+                     :align: center
+
+         **3. Visualization:**
+
+         .. image:: /_static/tools/spatial_registration_and_transforms/t4imgs_4dfp/case2/cmd1/t4imgs_c2_cmd1_output.png
+            :alt: Comparison
             :align: center
             :width: 80%
 
       .. tab-item:: 📊 Case 3: Combining Functional Z-Maps (-z)
 
-         Use ``-z`` together with per-scan ``mask=`` and ``slices=`` tokens in ``<inlist>`` to combine statistical Z-maps across runs while excluding outer end-slice artifacts in native space before resampling.
+         We use the ``-z`` option on images that are already statistical Z-scores. You can identify these images with ``zfrm`` in the filename or ``rho2z_4dfp`` in the :ref:`rec_file`.
 
          .. card:: 📥 Input Data
             :class-card: sd-bg-light sd-border-1 mb-3
 
-            .. div:: card-help-top-right
-
-               :card-help:`Use slices=<lo>to<hi> for a slice range or slices=<n> to project a single native slice.`
+            ``zscore_inlist``
 
             .. code-block:: text
 
-               # run_zmaps_list
-               run1_zmap t4=run1_to_711-2B_t4 mask=run1_mask weight=1.0 slices=2to34
-               run2_zmap t4=run2_to_711-2B_t4 mask=run2_mask weight=1.0 slices=2to34
-               run3_zmap t4=run3_to_711-2B_t4 mask=run3_mask weight=1.0 slices=2to34
-
-            .. image:: /_static/tools/registration/t4imgs_4dfp/case3/t4imgs_c3_input_list.png
-               :alt: List file and native Z-map and mask inputs with slice trimming
-               :align: center
-               :width: 80%
+               SUBJ_MSC01_func01/FCmaps/SUBJ_MSC01_func01_faln_dbnd_xr3d_uwrp_on_nl_MNI152_T1_3mm_bpss_resid_b30_tcorr_dfnd_zfrm.4dfp.img
+               SUBJ_MSC01_func02/FCmaps/SUBJ_MSC01_func02_faln_dbnd_xr3d_uwrp_on_nl_MNI152_T1_3mm_bpss_resid_b30_tcorr_dfnd_zfrm.4dfp.img
+               SUBJ_MSC01_func03/FCmaps/SUBJ_MSC01_func03_faln_dbnd_xr3d_uwrp_on_nl_MNI152_T1_3mm_bpss_resid_b30_tcorr_dfnd_zfrm.4dfp.img
 
          **1. Execute Command:**
 
@@ -211,12 +236,33 @@ Examples
 
          .. code-block:: bash
 
-            t4imgs_4dfp -z -O333.0 run_zmaps_list sub01_combined_zmap_333
+            t4imgs_4dfp zscore_inlist -z -N -O$REFDIR/MNI152/MNI152_T1_2mm SUBJ_MSC01_combined_zmap
 
-         **2. Visual Comparison:**
+         **2. Output:**
 
-         .. image:: /_static/tools/registration/t4imgs_4dfp/case3/t4imgs_c3_result.png
-            :alt: Combined Z-map output
+         .. grid:: 1 2 2 2
+                :gutter: 2
+
+                .. grid-item-card:: 💻 Terminal
+
+                  .. image:: /_static/tools/spatial_registration_and_transforms/t4imgs_4dfp/case3/cmd1/t4imgs_c3_cmd1_terminal.png
+                     :alt: Terminal output
+                     :align: center
+
+                .. grid-item-card:: 📄 IFH
+
+                  .. image:: /_static/tools/spatial_registration_and_transforms/t4imgs_4dfp/case3/cmd1/t4imgs_c3_cmd1_ifh.png
+                     :alt: ifh
+                     :align: center
+
+         **3. Visualization:**
+
+         .. div:: card-help-top-right
+
+            :card-help:`Masked using maskimg_4dfp for better visualization.`
+
+         .. image:: /_static/tools/spatial_registration_and_transforms/t4imgs_4dfp/case3/cmd1/t4imgs_c3_cmd1_output.png
+            :alt: Comparison
             :align: center
             :width: 80%
 
@@ -295,7 +341,7 @@ Examples
 
                **Observed Behavior:**
 
-               With a space between "weight" and "0.5", ``t4imgs`` will skip that parameter as if it does not exist.
+               With a space between ``weight`` and ``0.5``, ``t4imgs_4dfp`` will skip that parameter as if it does not exist.
 
                .. grid:: 1 2 2 2
                   :gutter: 2
