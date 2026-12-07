@@ -470,4 +470,4 @@ Examples
 
 .. rubric:: Footnotes
 
-.. [#wrapper] ``t4img_4dfp`` is a C-shell wrapper around :ref:`t4imgs_4dfp`. It automates single-file transformations by generating a temporary one-line input list invoking ``t4imgs_4dfp``.
+.. [#wrapper] ``t4img_4dfp`` is a C-shell wrapper around :ref:`t4imgs_4dfp <t4imgs_4dfp>`. It automates single-file transformations by generating a temporary one-line input list invoking ``t4imgs_4dfp``.
