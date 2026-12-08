@@ -180,7 +180,7 @@ Examples
 
                .. code-block:: bash
 
-                  t4img_4dfp SUBJ_MSC01_func01_mpr_to_7112B_111_t4 SUBJ_MSC01_func01_mpr -O111 SUBJ_MSC01_func01_mpr_111
+                  t4img_4dfp MSC01_ses01_mpr_to_711-2B_111_t4 MSC01_ses01_mpr -O111 MSC_ses01_mpr_111
 
                **2. Output:**
 
@@ -218,7 +218,7 @@ Examples
 
                .. code-block:: bash
 
-                  t4img_4dfp SUBJ_MSC01_func01_mpr_to_MNI152_T1_1mm_t4 SUBJ_MSC01_func01_mpr SUBJ_MSC01_func01_mpr_MNI152_1mm -O$REFDIR/MNI152/MNI152_T1_1mm
+                  t4img_4dfp MSC01_ses01_mpr_to_MNI152_T1_1mm_t4 MSC01_ses01_mpr MSC01_ses01_mpr_MNI152_1mm -O$REFDIR/MNI152/MNI152_T1_1mm
 
                **2. Output:**
 
@@ -284,7 +284,7 @@ Examples
 
          .. code-block:: bash
 
-            t4img_4dfp SUBJ_MSC01_func01_mpr_to_MNI152_T1_1mm_t4 SUBJ_MSC01_func01_mpr_brain_mask SUBJ_MSC01_func01_mpr_brain_mask_MNI152_111 -n -O$REFDIR/MNI152/MNI152_T1_1mm
+            t4img_4dfp MSC01_ses01_mpr_to_MNI152_T1_1mm_t4 MSC01_ses01_mpr_brain_mask MSC01_ses01_mpr_brain_mask_MNI152_111 -n -O$REFDIR/MNI152/MNI152_T1_1mm
 
          **2. Output:**
 
@@ -347,7 +347,7 @@ Examples
 
          .. code-block:: bash
 
-            t4img_4dfp ident_t4 SUBJ_MSC01_func01_faln_dbnd_xr3d_uwrp_on_nl_MNI152_T1_3mm_bpss_resid_b30_sd1 SUBJ_MSC01_func01_faln_dbnd_xr3d_uwrp_on_nl_MNI152_T1_3mm_bpss_resid_b30_sd1_MNI152_T1_2mm -N -s -O$REFDIR/MNI152/MNI152_T1_2mm
+            t4img_4dfp ident_t4 MSC01_ses01_faln_dbnd_xr3d_uwrp_on_nl_MNI152_T1_3mm_bpss_resid_b30_sd1 MSC01_ses01_faln_dbnd_xr3d_uwrp_on_nl_MNI152_T1_3mm_bpss_resid_b30_sd1_MNI152_T1_2mm -N -s -O$REFDIR/MNI152/MNI152_T1_2mm
 
         **2. Output:**
 
@@ -387,17 +387,17 @@ Examples
 
                .. code-block:: bash
 
-                  t4img_4dfp -OSUBJ_MSC01_func01_t2w SUBJ_MSC01_func01_anat_Grp1 SUBJ_MSC01_func01_anat_Grp1_to_SUBJ_MSC01_func01_t2w_t4
+                  t4img_4dfp -OMSC01_ses01_t2w MSC01_ses01_anat_Grp1 MSC01_ses01_anat_Grp1_to_MSC01_ses01_t2w_t4
 
                **Error Output:**
 
-               Because ``SUBJ_MSC01_func01_anat_Grp1_to_SUBJ_MSC01_func01_t2w_t4`` is in the second positional slot (``<imgfile>``), ``t4imgs_4dfp`` attempts to open it as a 4dfp volume:
+               Because ``MSC01_ses01_anat_Grp1_to_MSC01_ses01_t2w_t4`` is in the second positional slot (``<imgfile>``), ``t4imgs_4dfp`` attempts to open it as a 4dfp volume:
 
                .. code-block:: text
 
-                  get_4dfp_dimoe_quiet: SUBJ_MSC01_func01_anat_Grp1_to_SUBJ_MSC01_func01_t2w_t4 read error
+                  get_4dfp_dimoe_quiet: MSC01_ses01_anat_Grp1_to_MSC01_ses01_t2w_t4 read error
 
-               .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/errors/t4img_wrong_order.png
+               .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/errors/t4img_error_wrong_order.png
                   :alt: wrong order
                   :align: center
                   :width: 80%
@@ -416,7 +416,7 @@ Examples
 
                .. code-block:: bash
 
-                  t4img_4dfp sub01_mpr_to_711-2B_t4 sub01_mpr -O 111
+                  t4img_4dfp MSC01_ses01_mpr_to_711-2B_111_t4 MSC01_ses01_mpr -O 111
 
                **Error Output:**
 
@@ -429,7 +429,7 @@ Examples
                   Getifh: -0.4dfp.ifh read error, imgfile='-0.4dfp.img'
                   get_4dfp_dimoe_quiet: -0.4dfp.img read error
 
-               .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/errors/space_in_O.png
+               .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/errors/t4img_error_space_in_O.png
                   :alt: Missing -O
                   :align: center
                   :width: 80%
@@ -453,13 +453,13 @@ Examples
 
                 .. grid-item-card:: ❌ Without -n
 
-                  .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/errors/t4img_mask_without_n.png
+                  .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/errors/t4img_error_mask_without_n.png
                       :alt: mask without n
                       :align: center
 
                 .. grid-item-card:: ✅ With -n
 
-                  .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/errors/t4img_mask_with_n.png
+                  .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/errors/t4img_error_mask_with_n.png
                       :alt: mask with n
                       :align: center
 

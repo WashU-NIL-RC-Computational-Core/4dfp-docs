@@ -11,10 +11,10 @@ Glossary
       
       .. code-block:: text
 
-         imgreg_4dfp SUBJ_MSC01_func01_mpr \
-            SUBJ_MSC01_func01_mpr_brain_mask \
-            SUBJ_MSC01_func01_t2w none \
-            SUBJ_MSC01_func01_mpr_to_SUBJ_MSC01_func01_t2w_t4 10243
+         imgreg_4dfp MSC01_ses01_mpr \
+            MSC01_ses01_mpr_brain_mask \
+            MSC01_ses01_t2w none \
+            MSC01_ses01_mpr_to_MSC01_ses01_t2w_t4 10243
          freesurfer imgreg_4dfp.c
          t4
          0.999921 -0.009917 -0.007725    0.0720

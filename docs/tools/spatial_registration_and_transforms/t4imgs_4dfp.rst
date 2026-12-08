@@ -114,22 +114,22 @@ Examples
 
             .. code-block:: text
 
-               SUBJ_MSC01_func01/SUBJ_MSC01_func01_mpr
-               SUBJ_MSC01_func02/SUBJ_MSC01_func02_mpr t4=SUBJ_MSC01_func02/SUBJ_MSC01_func02_mpr_to_SUBJ_MSC01_func01_mpr_t4
-               SUBJ_MSC01_func03/SUBJ_MSC01_func03_mpr t4=SUBJ_MSC01_func03/SUBJ_MSC01_func03_mpr_to_SUBJ_MSC01_func01_mpr_t4
-               SUBJ_MSC01_func04/SUBJ_MSC01_func04_mpr t4=SUBJ_MSC01_func04/SUBJ_MSC01_func04_mpr_to_SUBJ_MSC01_func01_mpr_t4
-               SUBJ_MSC01_func05/SUBJ_MSC01_func05_mpr t4=SUBJ_MSC01_func05/SUBJ_MSC01_func05_mpr_to_SUBJ_MSC01_func01_mpr_t4
-               SUBJ_MSC01_func06/SUBJ_MSC01_func06_mpr t4=SUBJ_MSC01_func06/SUBJ_MSC01_func06_mpr_to_SUBJ_MSC01_func01_mpr_t4
-               SUBJ_MSC01_func07/SUBJ_MSC01_func07_mpr t4=SUBJ_MSC01_func07/SUBJ_MSC01_func07_mpr_to_SUBJ_MSC01_func01_mpr_t4
-               SUBJ_MSC01_func08/SUBJ_MSC01_func08_mpr t4=SUBJ_MSC01_func08/SUBJ_MSC01_func08_mpr_to_SUBJ_MSC01_func01_mpr_t4
-               SUBJ_MSC01_func09/SUBJ_MSC01_func09_mpr t4=SUBJ_MSC01_func09/SUBJ_MSC01_func09_mpr_to_SUBJ_MSC01_func01_mpr_t4
-               SUBJ_MSC01_func10/SUBJ_MSC01_func10_mpr t4=SUBJ_MSC01_func10/SUBJ_MSC01_func10_mpr_to_SUBJ_MSC01_func01_mpr_t4
-
+               MSC01_ses01/MSC01_ses01_mpr t4=MSC01_ses02/MSC01_ses01_mpr_to_MSC01_ses01_mpr_t4
+               MSC01_ses02/MSC01_ses02_mpr t4=MSC01_ses02/MSC01_ses02_mpr_to_MSC01_ses01_mpr_t4
+               MSC01_ses03/MSC01_ses03_mpr t4=MSC01_ses03/MSC01_ses03_mpr_to_MSC01_ses01_mpr_t4
+               MSC01_ses04/MSC01_ses04_mpr t4=MSC01_ses04/MSC01_ses04_mpr_to_MSC01_ses01_mpr_t4
+               MSC01_ses05/MSC01_ses05_mpr t4=MSC01_ses05/MSC01_ses05_mpr_to_MSC01_ses01_mpr_t4
+               MSC01_ses06/MSC01_ses06_mpr t4=MSC01_ses06/MSC01_ses06_mpr_to_MSC01_ses01_mpr_t4
+               MSC01_ses07/MSC01_ses07_mpr t4=MSC01_ses07/MSC01_ses07_mpr_to_MSC01_ses01_mpr_t4
+               MSC01_ses08/MSC01_ses08_mpr t4=MSC01_ses08/MSC01_ses08_mpr_to_MSC01_ses01_mpr_t4
+               MSC01_ses09/MSC01_ses09_mpr t4=MSC01_ses09/MSC01_ses09_mpr_to_MSC01_ses01_mpr_t4
+               MSC01_ses10/MSC01_ses10_mpr t4=MSC01_ses10/MSC01_ses10_mpr_to_MSC01_ses01_mpr_t4
+               
          **1. Execute Command:**
 
          .. code-block:: bash
 
-            t4imgs_4dfp mpr_inlist -OSUBJ_MSC01_func01/SUBJ_MSC01_func01_mpr SUBJ_MSC01_combined_mpr
+            t4imgs_4dfp mpr_inlist -OMSC01_ses01/MSC01_ses01_mpr MSC01_combined_mpr
 
          **2. Output:**
 
@@ -174,22 +174,22 @@ Examples
 
             .. code-block:: text
 
-               SUBJ_MSC01_func01/SUBJ_MSC01_func01_mpr weight=1.12 scale=0.98
-               SUBJ_MSC01_func02/SUBJ_MSC01_func02_mpr t4=SUBJ_MSC01_func02/SUBJ_MSC01_func02_mpr_to_SUBJ_MSC01_func01_mpr_t4 weight=1.10 scale=1.02
-               SUBJ_MSC01_func03/SUBJ_MSC01_func03_mpr t4=SUBJ_MSC01_func03/SUBJ_MSC01_func03_mpr_to_SUBJ_MSC01_func01_mpr_t4 weight=1.06 scale=0.75
-               SUBJ_MSC01_func04/SUBJ_MSC01_func04_mpr t4=SUBJ_MSC01_func04/SUBJ_MSC01_func04_mpr_to_SUBJ_MSC01_func01_mpr_t4 weight=0.75 scale=1.02
-               SUBJ_MSC01_func05/SUBJ_MSC01_func05_mpr t4=SUBJ_MSC01_func05/SUBJ_MSC01_func05_mpr_to_SUBJ_MSC01_func01_mpr_t4 weight=0.50 scale=1.04
-               SUBJ_MSC01_func06/SUBJ_MSC01_func06_mpr t4=SUBJ_MSC01_func06/SUBJ_MSC01_func06_mpr_to_SUBJ_MSC01_func01_mpr_t4 weight=0.85 scale=1.00
-               SUBJ_MSC01_func07/SUBJ_MSC01_func07_mpr t4=SUBJ_MSC01_func07/SUBJ_MSC01_func07_mpr_to_SUBJ_MSC01_func01_mpr_t4 weight=1.20 scale=0.96
-               SUBJ_MSC01_func08/SUBJ_MSC01_func08_mpr t4=SUBJ_MSC01_func08/SUBJ_MSC01_func08_mpr_to_SUBJ_MSC01_func01_mpr_t4 weight=1.15 scale=0.97
-               SUBJ_MSC01_func09/SUBJ_MSC01_func09_mpr t4=SUBJ_MSC01_func09/SUBJ_MSC01_func09_mpr_to_SUBJ_MSC01_func01_mpr_t4 weight=1.03 scale=0.93
-               SUBJ_MSC01_func10/SUBJ_MSC01_func10_mpr t4=SUBJ_MSC01_func10/SUBJ_MSC01_func10_mpr_to_SUBJ_MSC01_func01_mpr_t4 weight=0.90 scale=0.92
+               MSC01_ses01/MSC01_ses01_mpr t4=MSC01_ses02/MSC01_ses01_mpr_to_MSC01_ses01_mpr_t4 weight=1.12 scale=0.98
+               MSC01_ses02/MSC01_ses02_mpr t4=MSC01_ses02/MSC01_ses02_mpr_to_MSC01_ses01_mpr_t4 weight=1.10 scale=1.02
+               MSC01_ses03/MSC01_ses03_mpr t4=MSC01_ses03/MSC01_ses03_mpr_to_MSC01_ses01_mpr_t4 weight=1.06 scale=0.75
+               MSC01_ses04/MSC01_ses04_mpr t4=MSC01_ses04/MSC01_ses04_mpr_to_MSC01_ses01_mpr_t4 weight=0.75 scale=1.02
+               MSC01_ses05/MSC01_ses05_mpr t4=MSC01_ses05/MSC01_ses05_mpr_to_MSC01_ses01_mpr_t4 weight=0.50 scale=1.04
+               MSC01_ses06/MSC01_ses06_mpr t4=MSC01_ses06/MSC01_ses06_mpr_to_MSC01_ses01_mpr_t4 weight=0.85 scale=1.00
+               MSC01_ses07/MSC01_ses07_mpr t4=MSC01_ses07/MSC01_ses07_mpr_to_MSC01_ses01_mpr_t4 weight=1.20 scale=0.96
+               MSC01_ses08/MSC01_ses08_mpr t4=MSC01_ses08/MSC01_ses08_mpr_to_MSC01_ses01_mpr_t4 weight=1.15 scale=0.97
+               MSC01_ses09/MSC01_ses09_mpr t4=MSC01_ses09/MSC01_ses09_mpr_to_MSC01_ses01_mpr_t4 weight=1.03 scale=0.93
+               MSC01_ses10/MSC01_ses10_mpr t4=MSC01_ses10/MSC01_ses10_mpr_to_MSC01_ses01_mpr_t4 weight=0.90 scale=0.92
          
          **1. Execute Command:**
 
          .. code-block:: bash
 
-            t4imgs_4dfp mpr_inlist_with_weight_and_scale -OSUBJ_MSC01_func01/SUBJ_MSC01_func01_mpr SUBJ_MSC01_combined_mpr_with_weight_and_scale -s -N
+            t4imgs_4dfp mpr_inlist_with_weight_and_scale -OMSC01_ses01/MSC01_ses01_mpr MSC01_combined_mpr_with_weight_and_scale -s -N
 
          **2. Output:**
 
@@ -226,9 +226,9 @@ Examples
 
             .. code-block:: text
 
-               SUBJ_MSC01_func01/FCmaps/SUBJ_MSC01_func01_faln_dbnd_xr3d_uwrp_on_nl_MNI152_T1_3mm_bpss_resid_b30_tcorr_dfnd_zfrm.4dfp.img
-               SUBJ_MSC01_func02/FCmaps/SUBJ_MSC01_func02_faln_dbnd_xr3d_uwrp_on_nl_MNI152_T1_3mm_bpss_resid_b30_tcorr_dfnd_zfrm.4dfp.img
-               SUBJ_MSC01_func03/FCmaps/SUBJ_MSC01_func03_faln_dbnd_xr3d_uwrp_on_nl_MNI152_T1_3mm_bpss_resid_b30_tcorr_dfnd_zfrm.4dfp.img
+               MSC01_ses01/FCmaps/MSC01_ses01_faln_dbnd_xr3d_uwrp_on_nl_MNI152_T1_3mm_bpss_resid_b30_tcorr_dfnd_zfrm.4dfp.img
+               MSC01_ses02/FCmaps/MSC01_ses02_faln_dbnd_xr3d_uwrp_on_nl_MNI152_T1_3mm_bpss_resid_b30_tcorr_dfnd_zfrm.4dfp.img
+               MSC01_ses03/FCmaps/MSC01_ses03_faln_dbnd_xr3d_uwrp_on_nl_MNI152_T1_3mm_bpss_resid_b30_tcorr_dfnd_zfrm.4dfp.img
 
          **1. Execute Command:**
 
@@ -236,7 +236,7 @@ Examples
 
          .. code-block:: bash
 
-            t4imgs_4dfp zscore_inlist -z -N -O$REFDIR/MNI152/MNI152_T1_2mm SUBJ_MSC01_combined_zmap
+            t4imgs_4dfp zscore_inlist -z -N -O$REFDIR/MNI152/MNI152_T1_2mm MSC01_combined_zmap
 
          **2. Output:**
 
@@ -276,27 +276,31 @@ Examples
 
                **Cause:** Misspelling or referencing a file that does not exist.
 
+               **Command Attempt:**
+
+               .. code-block:: text
+
+                  MSC01_ses01/MSC01_ses01_mpr2 t4=MSC01_ses02/MSC01_ses01_mpr_to_MSC01_ses01_mpr_t4
+                  MSC01_ses02/MSC01_ses02_mpr t4=MSC01_ses02/MSC01_ses02_mpr_to_MSC01_ses01_mpr_t4 
+                  MSC01_ses03/MSC01_ses03_mpr t4=MSC01_ses03/MSC01_ses03_mpr_to_MSC01_ses01_mpr_t4 
+                  MSC01_ses04/MSC01_ses04_mpr t4=MSC01_ses04/MSC01_ses04_mpr_to_MSC01_ses01_mpr_t4 
+                  MSC01_ses05/MSC01_ses05_mpr t4=MSC01_ses05/MSC01_ses05_mpr_to_MSC01_ses01_mpr_t4 
+                  MSC01_ses06/MSC01_ses06_mpr t4=MSC01_ses06/MSC01_ses06_mpr_to_MSC01_ses01_mpr_t4 
+                  MSC01_ses07/MSC01_ses07_mpr t4=MSC01_ses07/MSC01_ses07_mpr_to_MSC01_ses01_mpr_t4 
+                  MSC01_ses08/MSC01_ses08_mpr t4=MSC01_ses08/MSC01_ses08_mpr_to_MSC01_ses01_mpr_t4 
+                  MSC01_ses09/MSC01_ses09_mpr t4=MSC01_ses09/MSC01_ses09_mpr_to_MSC01_ses01_mpr_t4 
+                  MSC01_ses10/MSC01_ses10_mpr t4=MSC01_ses10/MSC01_ses10_mpr_to_MSC01_ses01_mpr_t4 
+
+               .. code-block:: bash
+
+                  t4imgs_4dfp -O111 mpr_inlist MSC01_mpr_avg_111
+
                **Error Output:**
 
                .. code-block:: text
 
-                  Getifh: SUBJ_MSC01_func01/SUBJ_MSC01_func01_mpr2.4dfp.ifh read error
-                  get_4dfp_dimoe_quiet: SUBJ_MSC01_func01/SUBJ_MSC01_func01_mpr2 read error
-
-               .. grid:: 1 2 2 2
-                  :gutter: 2
-
-                  .. grid-item-card:: ❌ Inlist
-
-                     .. image:: /_static/tools/spatial_registration_and_transforms/t4imgs_4dfp/errors/missing_file/t4imgs_missing_file_inlist.png
-                        :alt: inlist
-                        :align: center
-
-                  .. grid-item-card:: ❌ Terminal Output
-
-                     .. image:: /_static/tools/spatial_registration_and_transforms/t4imgs_4dfp/errors/missing_file/t4imgs_missing_file_terminal.png
-                        :alt: terminal
-                        :align: center
+                  Getifh: MSC01_ses01/MSC01_ses01_mpr2.4dfp.ifh read error
+                  get_4dfp_dimoe_quiet: MSC01_ses01/MSC01_ses01_mpr2 read error
 
                .. admonition:: Resolution
                   :class: warning
@@ -308,26 +312,30 @@ Examples
 
                **Cause:** Specifying a ``mask=<mskfile>`` in ``<inlist>`` whose matrix dimensions, voxel sizes, or anatomical orientation do not match the corresponding input ``<imgfile>``.
 
+               **Command Attempt:**
+
+               .. code-block:: text
+
+                  MSC01_ses01/MSC01_ses01_mpr t4=MSC01_ses02/MSC01_ses01_mpr_to_MSC01_ses01_mpr_t4 mask=MSC01_ses01_mpr_brain_mask
+                  MSC01_ses02/MSC01_ses02_mpr t4=MSC01_ses02/MSC01_ses02_mpr_to_MSC01_ses01_mpr_t4 
+                  MSC01_ses03/MSC01_ses03_mpr t4=MSC01_ses03/MSC01_ses03_mpr_to_MSC01_ses01_mpr_t4 
+                  MSC01_ses04/MSC01_ses04_mpr t4=MSC01_ses04/MSC01_ses04_mpr_to_MSC01_ses01_mpr_t4 
+                  MSC01_ses05/MSC01_ses05_mpr t4=MSC01_ses05/MSC01_ses05_mpr_to_MSC01_ses01_mpr_t4 
+                  MSC01_ses06/MSC01_ses06_mpr t4=MSC01_ses06/MSC01_ses06_mpr_to_MSC01_ses01_mpr_t4 
+                  MSC01_ses07/MSC01_ses07_mpr t4=MSC01_ses07/MSC01_ses07_mpr_to_MSC01_ses01_mpr_t4 
+                  MSC01_ses08/MSC01_ses08_mpr t4=MSC01_ses08/MSC01_ses08_mpr_to_MSC01_ses01_mpr_t4 
+                  MSC01_ses09/MSC01_ses09_mpr t4=MSC01_ses09/MSC01_ses09_mpr_to_MSC01_ses01_mpr_t4 
+                  MSC01_ses10/MSC01_ses10_mpr t4=MSC01_ses10/MSC01_ses10_mpr_to_MSC01_ses01_mpr_t4 
+
+               .. code-block:: bash
+
+                  t4imgs_4dfp -O111 mpr_inlist MSC01_mpr_avg_111
+
                **Error Output:**
 
                .. code-block:: text
 
-                  t4imgs_4dfp: SUBJ_MSC01_func01/SUBJ_MSC01_func01_mpr_brain_mask.4dfp.img SUBJ_MSC01_func01/SUBJ_MSC01_func01_mpr.4dfp.img dimension mismatch
-
-               .. grid:: 1 2 2 2
-                  :gutter: 2
-
-                  .. grid-item-card:: ❌ Inlist
-
-                     .. image:: /_static/tools/spatial_registration_and_transforms/t4imgs_4dfp/errors/mismatch_mask/t4imgs_mismatch_mask_inlist.png
-                        :alt: inlist
-                        :align: center
-
-                  .. grid-item-card:: ❌ Terminal Output
-
-                     .. image:: /_static/tools/spatial_registration_and_transforms/t4imgs_4dfp/errors/mismatch_mask/t4imgs_mismatch_mask_terminal.png
-                        :alt: terminal
-                        :align: center
+                  t4imgs_4dfp: MSC01_ses01/MSC01_ses01_mpr_brain_mask.4dfp.img MSC01_ses01/MSC01_ses01_mpr.4dfp.img dimension mismatch
 
                .. admonition:: Resolution
                   :class: warning
@@ -339,24 +347,24 @@ Examples
 
                **Cause:** Inserting spaces around ``=`` in ``<inlist>`` options.
 
+               **Command Attempt:**
+
+
+               .. code-block:: text
+
+                  MSC01_ses01/MSC01_ses01_mpr t4=MSC01_ses01/MSC01_ses01_mpr_to_711-2B_111_t4  weight = 0.5 scale=1.0
+               
+               .. code-block:: bash
+
+                  t4imgs_4dfp mpr_inlist_with_weight_and_scale MSC01_mpr_avg_111 -O111
+
                **Observed Behavior:**
 
                With a space between ``weight`` and ``0.5``, ``t4imgs_4dfp`` will skip that parameter as if it does not exist.
 
-               .. grid:: 1 2 2 2
-                  :gutter: 2
-
-                  .. grid-item-card:: ❌ Inlist
-
-                     .. image:: /_static/tools/spatial_registration_and_transforms/t4imgs_4dfp/errors/space_in_equal/t4imgs_space_in_equal_inlist.png
-                        :alt: inlist
-                        :align: center
-
-                  .. grid-item-card:: ❌ Terminal Output
-
-                     .. image:: /_static/tools/spatial_registration_and_transforms/t4imgs_4dfp/errors/space_in_equal/t4imgs_space_in_equal_terminal.png
-                        :alt: terminal
-                        :align: center
+               .. image:: /_static/tools/spatial_registration_and_transforms/t4imgs_4dfp/errors/space_in_equal/t4imgs_error_space_in_equal.png
+                  :alt: terminal
+                  :align: center
 
                .. admonition:: Resolution
                   :class: warning
