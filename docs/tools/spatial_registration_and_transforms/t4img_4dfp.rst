@@ -47,7 +47,7 @@ Usage
    - - ``-s``
      - Enables :term:`Cubic Spline Interpolation`.
    - - ``-z``
-     - Divides accumulated voxel sums by the square root of the total weight (:math:`\sqrt{\sum w_i}`, or :math:`\sqrt{N}` for :math:`N` equally weighted scans) for combining inputs that are **already z-scored**. **Has no effect when processing one image.**
+     - Combines input images using :term:`Stouffer's Method`. **Has no effect when processing one image.**
    - - ``-O<outspace>``
      - Sets the output space and voxel grid (defaults to ``333.0``; see :ref:`t4img_outspace`):
 
