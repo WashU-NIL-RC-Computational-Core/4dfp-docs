@@ -120,4 +120,4 @@ Glossary
       Global variable that holds the directory location of common atlases and transformations.
 
    Stouffer's Method
-      A fixed-effects statistical technique that combines independent Z-scores across runs or participants into a single Z-statistic by dividing their weighted sum by the square root of the sum of weights (:math:`\sqrt{\sum w_i}`, or :math:`\sqrt{N}` for :math:`N` equally weighted inputs) rather than computing a simple average.
+      A fixed-effects statistical technique that combines independent Z-scores across runs or participants into a single Z-statistic by dividing their weighted sum by the square root of the sum of squared weights (``√(∑ wᵢ²)``, or ``√N`` for ``N`` equally weighted inputs) rather than computing a simple average.
