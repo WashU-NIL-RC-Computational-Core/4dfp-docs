@@ -156,10 +156,6 @@ Examples
 
                .. grid-item-card:: 🧠 Input
 
-                  .. div:: card-help-top-right
-
-                     :card-help:`Masked using maskimg_4dfp for better visualization.`
-
                   .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case1/t4img_c1_input.png
                      :alt: input
                      :align: center
@@ -180,7 +176,7 @@ Examples
 
                .. code-block:: bash
 
-                  t4img_4dfp MSC01_ses01_mpr_to_711-2B_111_t4 MSC01_ses01_mpr -O111 MSC_ses01_mpr_111
+                  t4img_4dfp MSC01_ses01_mpr_to_711-2B_111_t4 MSC01_ses01_mpr -O111 MSC01_ses01_mpr_111
 
                **2. Output:**
 
@@ -200,10 +196,6 @@ Examples
                         :align: center
 
                **3. Visualization:**
-
-               .. div:: card-help-top-right
-
-                  :card-help:`Masked using maskimg_4dfp for better visualization.`
 
                .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case1/cmd1/t4img_c1_cmd1_output.png
                   :alt: Comparison
@@ -238,10 +230,6 @@ Examples
                            :align: center
 
                **3. Visualization:**
-
-               .. div:: card-help-top-right
-
-                  :card-help:`Masked using maskimg_4dfp for better visualization.`
 
                .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case1/cmd2/t4img_c1_cmd2_output.png
                   :alt: Comparison
@@ -305,10 +293,6 @@ Examples
 
          **3. Visualization:**
 
-         .. div:: card-help-top-right
-
-            :card-help:`Masked using maskimg_4dfp for better visualization.`
-
          .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case2/cmd1/t4img_c2_cmd1_output.png
             :alt: Comparison
             :align: center
@@ -328,10 +312,6 @@ Examples
                :gutter: 2
 
                .. grid-item-card:: 🧠 Input
-
-                  .. div:: card-help-top-right
-
-                     :card-help:`Masked using maskimg_4dfp for better visualization.`
 
                   .. image:: /_static/tools/spatial_registration_and_transforms/t4img_4dfp/case3/t4img_c3_input.png
                      :alt: input
