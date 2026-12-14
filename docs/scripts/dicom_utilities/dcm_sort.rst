@@ -10,7 +10,9 @@ DICOM Sort
 Synopsis
 --------
 
-dcm_sort <DICOM_directory> [-d] [-c] [-t] [-i] [-e<ext>] [-r<str>] [-p<str>]
+::
+
+   dcm_sort <DICOM_directory> [-d] [-c] [-t] [-i] [-e<ext>] [-r<str>] [-p<str>]
 
 Description
 -----------
@@ -20,7 +22,7 @@ The folder number **``<N>``** comes directly from the scan's **REL Series Number
 You can provide either an absolute or relative directory path. By default, ``dcm_sort`` creates :term:`Symbolic Link` shortcuts to the original files rather than copying them.
 
 .. note::
-   This script only sorts files in the target directory. It does not search subdirectories recursively. For recursive sorting, see :ref:`pseudo_dcm_sort`.
+   **No Sub-directories:** This script only sorts files in the target directory. It does not search sub-directories recursively. For recursive sorting, see :ref:`pseudo_dcm_sort`.
 
 This script uses :ref:`dcm_dump_file` to extract the following DICOM header fields:
 
@@ -42,25 +44,25 @@ Usage
    :widths: 15 85
    :header-rows: 1
 
-   * - Flag
+   - - Flag
      - Description
-   * - ``-c``
+   - - ``-c``
      - Copies DICOM files to ``$CWD/[study #]`` instead of creating symbolic links.
-   * - ``-d``
+   - - ``-d``
      - Enables verbose debug mode to display detailed log information.
-   * - ``-e<ext>``
+   - - ``-e<ext>``
      - Filters DICOM files by extension before sorting. Do not include a period. Defaults to ``dcm``.
-   * - ``-i``
+   - - ``-i``
      - Sorts DICOM files with integer file names.
-   * - ``-p<str>``
+   - - ``-p<str>``
      - Filters DICOM files by patient name in the ``PAT Patient Name`` field before sorting.
-   * - ``-r<str>``
+   - - ``-r<str>``
      - Filters DICOM files by matching the beginning of the filename. For example, ``-rtest`` matches files starting with "test".
-   * - ``-t``
+   - - ``-t``
      - Disables the ``-t`` option when calling :ref:`dcm_dump_file`.
 
-.. note::
-   Do not add spaces between an option flag and its argument (for example, use ``-edcm``, not ``-e dcm``).
+.. note::    
+  **Flag Syntax**: Pass single-letter flags separately (e.g., ``-c -d``, not ``-cd``). Values for ``-e<ext>``, ``-p<str>``, and ``-r<str>`` must immediately follow the flag with no separating space (e.g., ``-eIMA``); inserting a space causes the value to be misinterpreted as a positional file argument.
 
 Examples
 --------

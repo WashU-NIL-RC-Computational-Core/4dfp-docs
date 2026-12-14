@@ -11,10 +11,10 @@ Glossary
       
       .. code-block:: text
 
-         imgreg_4dfp SUBJ_MSC01_func01_mpr \
-            SUBJ_MSC01_func01_mpr_brain_mask \
-            SUBJ_MSC01_func01_t2w none \
-            SUBJ_MSC01_func01_mpr_to_SUBJ_MSC01_func01_t2w_t4 10243
+         imgreg_4dfp MSC01_ses01_mpr \
+            MSC01_ses01_mpr_brain_mask \
+            MSC01_ses01_t2w none \
+            MSC01_ses01_mpr_to_MSC01_ses01_t2w_t4 10243
          freesurfer imgreg_4dfp.c
          t4
          0.999921 -0.009917 -0.007725    0.0720
@@ -103,3 +103,21 @@ Glossary
    
    Symbolic Link
       A shortcut file that points directly to another file or folder on your computer without copying the original data.
+
+   Cubic Spline Interpolation
+      Fits smooth, continuous third-order (cubic) curves across a wider neighborhood of surrounding source voxels. Compared to :term:`Trilinear Interpolation`, it preserves sharper spatial detail and peak signal contrast, at the cost of higher computational overhead and potential minor intensity overshoot (ringing) along sharp, high-contrast edges.
+
+   Little-Endian
+      A byte-ordering convention that stores the least significant byte first in memory. It is the native byte order on modern x86/x64 systems and the standard binary format for current :ref:`4dfp image<image_data>`. Contrast with :term:`Big-Endian`.
+
+   Nearest-Neighbor Interpolation
+      Maps each target voxel back to the source grid and copies the exact value of the single closest source voxel center, with no blending or rounding of intensities. Preserves discrete integer ROI labels and binary masks, though resampled edges appear blocky.
+   
+   Trilinear Interpolation
+      Maps each target voxel back to the source grid and calculates a distance-weighted average of the **8 surrounding source voxel centers** (a 2 × 2 × 2 neighborhood), giving higher weight to closer voxels. It is fast and strictly bounded (never creates artificial intensity spikes or dips).
+
+   $REFDIR
+      Global variable that holds the directory location of common atlases and transformations.
+
+   Stouffer's Method
+      A fixed-effects statistical technique that combines independent Z-scores across runs or participants into a single Z-statistic by dividing their weighted sum by the square root of the sum of squared weights (``√(∑ wᵢ²)``, or ``√N`` for ``N`` equally weighted inputs) rather than computing a simple average.

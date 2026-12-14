@@ -2,11 +2,8 @@
     max-width: 1000px;
 }
 
-.wy-table-responsive td:last-child {
-    white-space: normal !important;
-}
-
-.wy-table-responsive .wrap-rows td {
+.wy-table-responsive table td,
+.wy-table-responsive table th {
     white-space: normal !important;
 }
 
@@ -300,6 +297,16 @@ samp,
     border-left: none !important;
     border-right: none !important;
     border-bottom: 1px solid #e9ecef !important;
+}
+
+.rst-content table.docutils td> :last-child,
+.rst-content table.docutils th> :last-child {
+    margin-bottom: 0 !important;
+}
+
+.rst-content table.docutils td ul,
+.rst-content table.docutils td ol {
+    margin-top: 0.35rem;
 }
 
 .rst-content table.docutils tr:last-child td {
@@ -898,6 +905,27 @@ dl.simple>dt {
         padding-top: 8px !important;
         border-top: 1px solid #e9ecef !important;
         font-weight: 400;
+    }
+
+    .rst-content div.mermaid,
+    .rst-content pre.mermaid {
+        padding: 12px 10px !important;
+        margin-bottom: 1rem !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x pan-y;
+    }
+
+    .rst-content .mermaid .nodeLabel,
+    .rst-content .mermaid .cluster-label .nodeLabel,
+    .rst-content .mermaid .cluster-label span {
+        font-size: 0.8rem !important;
+        line-height: 1.3 !important;
+    }
+
+    .rst-content .mermaid .edgeLabel,
+    .rst-content .mermaid .edgeLabel p {
+        font-size: 0.75rem !important;
     }
 
 }

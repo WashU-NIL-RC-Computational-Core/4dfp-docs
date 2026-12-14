@@ -7,7 +7,9 @@ Image Registration
 Synopsis
 --------
 
-imgreg_4dfp <target_img> <target_mask> <source_img> <source_mask> <t4file> <mode>
+::
+
+   imgreg_4dfp <target_img> <target_mask> <source_img> <source_mask> <t4file> <mode>
 
 Description
 -----------
@@ -62,52 +64,52 @@ Usage
    :widths: 15 35 70
    :header-rows: 1
 
-   * - Bit
+   - - Bit
      - Name
      - Description
-   * - :bdg-primary:`1`
+   - - :bdg-primary:`1`
      - Enable Alignment
      - **ENABLED:** Computes spatial updates and modifies the :term:`t4file` matrix.
 
        **DISABLED:** Evaluates the :term:`objective function <eta Alignment Score>` η without updating the :term:`t4file`.
-   * - :bdg-info:`2`
+   - - :bdg-info:`2`
      - 3D Rigid-Body 6-DOF Alignment
      - **ENABLED:** 3D registration (X, Y, Z translation + :term:`Nod`,  :term:`Roll`,  :term:`Squirm`).
 
        **DISABLED:** 2D in-plane registration (X, Y translation + :term:`Squirm`).
-   * - :bdg-info:`4`
+   - - :bdg-info:`4`
      - Affine Shearing & Stretch
      - **ENABLED:** Allows stretching and shearing to align overall image shape and angles.
-   * - :bdg-info:`8`
+   - - :bdg-info:`8`
      - Axis-Aligned Stretch & Shrink
      - **ENABLED:** Allows scaling along the main axes to correct voxel size differences **without shearing**.
-   * - :bdg-warning:`16`
+   - - :bdg-warning:`16`
      - Lock X-Axis Scaling
      - **ENABLED:** Blocks scaling adjustments along the X axis.
-   * - :bdg-warning:`32`
+   - - :bdg-warning:`32`
      - Lock Y-Axis Scaling
      - **ENABLED:** Blocks scaling adjustments along the Y axis.
-   * - :bdg-warning:`64`
+   - - :bdg-warning:`64`
      - Lock Z-Axis Scaling
      - **ENABLED:** Blocks scaling adjustments along the Z axis.
-   * - :bdg-success:`256`
+   - - :bdg-success:`256`
      - Pearson Intensity Correlation
      - **ENABLED:** Uses :term:`Pearson Intensity Correlation` for same-contrast scans.
 
        **DISABLED:** Uses :term:`Vector Gradient Alignment` for cross-contrast scans. [1]_
-   * - :bdg-danger:`512`
+   - - :bdg-danger:`512`
      - Superfine Precision Step
      - **ENABLED:** Dense 2.5 mm voxel sampling grid with a tight (0.5x) parameter search step.
-   * - :bdg-danger:`1024`
+   - - :bdg-danger:`1024`
      - Fast Coarse Step
      - **ENABLED:** Coarse 12.0 mm voxel sampling grid with a wide (1.2x) parameter search step.
-   * - :bdg-danger:`2048`
+   - - :bdg-danger:`2048`
      - Standard Fine Step
      - **ENABLED:** Locks voxel sampling to a fixed 5.0 mm grid without altering the parameter search step.
-   * - :bdg-dark:`4096`
+   - - :bdg-dark:`4096`
      - Grid Search Translation
      - **ENABLED:** Global 7.5mm translation grid search for initial positioning.
-   * - :bdg-secondary:`8192`
+   - - :bdg-secondary:`8192`
      - Hessian Newton-Raphson Optimization
      - **ENABLED:** :term:`Hessian Matrix` inversion (:term:`Newton-Raphson Optimization`).
 
@@ -392,8 +394,8 @@ Examples
             .. grid-item-card:: 🎯 Target (Reference) Image: T1w
                 :class-header: sd-bg-light sd-font-weight-bold
 
-                * **Root Name:** ``SUBJ_MSC01_func01_mpr``
-                * **Mask:** ``SUBJ_MSC01_func01_mpr_brain_mask``
+                * **Root Name:** ``MSC01_ses01_mpr``
+                * **Mask:** ``MSC01_ses01_mpr_brain_mask``
 
                 .. image:: /_static/tools/spatial_registration_and_transforms/imgreg_4dfp/case1/imgreg_c1_t1_source_data.png
                   :alt: T1 Target Image
@@ -403,9 +405,9 @@ Examples
             .. grid-item-card:: 📦 Source (Moving) Image: T2w
                 :class-header: sd-bg-light sd-font-weight-bold
 
-                * **Root Name:** ``SUBJ_MSC01_func01_t2w``
-                * **Mask:** ``SUBJ_MSC01_func01_t2w_brain_mask``
-                * **t4file:** ``SUBJ_MSC01_func01_t2w_to_SUBJ_MSC01_func01_mpr_t4``
+                * **Root Name:** ``MSC01_ses01_t2w``
+                * **Mask:** ``MSC01_ses01_t2w_brain_mask``
+                * **t4file:** ``MSC01_ses01_t2w_to_MSC01_ses01_mpr_t4``
 
                 .. image:: /_static/tools/spatial_registration_and_transforms/imgreg_4dfp/case1/imgreg_c1_t2_source_data.png
                   :alt: T2w Source Image
@@ -433,8 +435,8 @@ Examples
               .. code-block:: bash
 
                 # Pass 1 & 2
-                imgreg_4dfp SUBJ_MSC01_func01_mpr none SUBJ_MSC01_func01_t2w none SUBJ_MSC01_func01_t2w_to_SUBJ_MSC01_func01_mpr_t4 4099
-                imgreg_4dfp SUBJ_MSC01_func01_mpr none SUBJ_MSC01_func01_t2w none SUBJ_MSC01_func01_t2w_to_SUBJ_MSC01_func01_mpr_t4 4099
+                imgreg_4dfp MSC01_ses01_mpr none MSC01_ses01_t2w none MSC01_ses01_t2w_to_MSC01_ses01_mpr_t4 4099
+                imgreg_4dfp MSC01_ses01_mpr none MSC01_ses01_t2w none MSC01_ses01_t2w_to_MSC01_ses01_mpr_t4 4099
 
               **What Happens Under the Hood:**
 
@@ -474,7 +476,7 @@ Examples
               .. code-block:: bash
 
                 # Pass 3
-                imgreg_4dfp SUBJ_MSC01_func01_mpr none SUBJ_MSC01_func01_t2w none SUBJ_MSC01_func01_t2w_to_SUBJ_MSC01_func01_mpr_t4 1027
+                imgreg_4dfp MSC01_ses01_mpr none MSC01_ses01_t2w none MSC01_ses01_t2w_to_MSC01_ses01_mpr_t4 1027
 
               **What Happens Under the Hood:**
 
@@ -507,13 +509,13 @@ Examples
               .. code-block:: bash
 
                 # Pass 4 & 5
-                imgreg_4dfp SUBJ_MSC01_func01_mpr SUBJ_MSC01_func01_mpr_brain_mask SUBJ_MSC01_func01_t2w none SUBJ_MSC01_func01_t2w_to_SUBJ_MSC01_func01_mpr_t4 2051
-                imgreg_4dfp SUBJ_MSC01_func01_mpr SUBJ_MSC01_func01_mpr_brain_mask SUBJ_MSC01_func01_t2w none SUBJ_MSC01_func01_t2w_to_SUBJ_MSC01_func01_mpr_t4 2051
+                imgreg_4dfp MSC01_ses01_mpr MSC01_ses01_mpr_brain_mask MSC01_ses01_t2w none MSC01_ses01_t2w_to_MSC01_ses01_mpr_t4 2051
+                imgreg_4dfp MSC01_ses01_mpr MSC01_ses01_mpr_brain_mask MSC01_ses01_t2w none MSC01_ses01_t2w_to_MSC01_ses01_mpr_t4 2051
 
               **What Happens Under the Hood:**
 
               * Narrows sampling step size from 12.0 mm to 5.0 mm for fine-grained local gradient evaluation.
-              * Introduces the target brain mask (``SUBJ_MSC01_func01_mpr_brain_mask``) to restrict voxel evaluation to brain tissue.
+              * Introduces the target brain mask (``MSC01_ses01_mpr_brain_mask``) to restrict voxel evaluation to brain tissue.
               * Executes two sequential passes to achieve full parameter stability across all 6 rigid-body DOF.
               * Uses :term:`Vector Gradient Alignment` (Bit :bdg-success:`256` DISABLED)
 
@@ -542,13 +544,13 @@ Examples
               .. code-block:: bash
 
                 # Pass 6
-                imgreg_4dfp SUBJ_MSC01_func01_mpr SUBJ_MSC01_func01_mpr_brain_mask SUBJ_MSC01_func01_t2w none SUBJ_MSC01_func01_t2w_to_SUBJ_MSC01_func01_mpr_t4 10243
+                imgreg_4dfp MSC01_ses01_mpr MSC01_ses01_mpr_brain_mask MSC01_ses01_t2w none MSC01_ses01_t2w_to_MSC01_ses01_mpr_t4 10243
 
               **What Happens Under the Hood:**
 
               * Activates the Newton-Raphson optimization function (:bdg-secondary:`8192`) using a fixed 5.0 mm step size (:bdg-info:`2048`).
               * Computes the :term:`Hessian Matrix` of partial second derivatives to map the curvature of the objective function landscape.
-              * Restricts objective evaluation strictly to valid brain tissue using the target brain mask (``SUBJ_MSC01_func01_mpr_brain_mask``).
+              * Restricts objective evaluation strictly to valid brain tissue using the target brain mask (``MSC01_ses01_mpr_brain_mask``).
               * Writes the final, fully converged :math:`4 \times 4` rigid transformation matrix to the output :term:`t4file`.
 
               .. grid:: 1 2 2 2
@@ -601,8 +603,8 @@ Examples
             .. grid-item-card:: 🎯 Target (Reference) Image: T2w
                 :class-header: sd-bg-light sd-font-weight-bold
 
-                * **Root Name:** ``SUBJ_MSC01_func01_t2w``
-                * **Mask:** ``SUBJ_MSC01_func01_t2w_brain_mask``
+                * **Root Name:** ``MSC01_ses01_t2w``
+                * **Mask:** ``MSC01_ses01_t2w_brain_mask``
 
                 .. image:: /_static/tools/spatial_registration_and_transforms/imgreg_4dfp/case2/imgreg_c2_t2_source_data.png
                   :alt: T2 Target Image
@@ -612,9 +614,9 @@ Examples
             .. grid-item-card:: 📦 Source (Moving) Image: BOLD EPI
                 :class-header: sd-bg-light sd-font-weight-bold
 
-                * **Root Name:** ``SUBJ_MSC01_func01_anat_Grp1_uwrp``
-                * **Mask:** ``SUBJ_MSC01_func01_anat_Grp1_uwrp_brain_mask``
-                * **t4file:** ``SUBJ_MSC01_func01_anat_Grp1_uwrp_to_SUBJ_MSC01_func01_t2w_t4``
+                * **Root Name:** ``MSC01_ses01_anat_Grp1_uwrp``
+                * **Mask:** ``MSC01_ses01_anat_Grp1_uwrp_brain_mask``
+                * **t4file:** ``MSC01_ses01_anat_Grp1_uwrp_to_MSC01_ses01_t2w_t4``
 
                 .. image:: /_static/tools/spatial_registration_and_transforms/imgreg_4dfp/case2/imgreg_c2_anat_source_data.png
                   :alt: BOLD Source Image
@@ -642,7 +644,7 @@ Examples
               .. code-block:: bash
 
                 # Pass 1
-                imgreg_4dfp SUBJ_MSC01_func01_t2w SUBJ_MSC01_func01_t2w_brain_mask SUBJ_MSC01_func01_anat_Grp1_uwrp none SUBJ_MSC01_func01_anat_Grp1_uwrp_to_SUBJ_MSC01_func01_t2w_t4 4099
+                imgreg_4dfp MSC01_ses01_t2w MSC01_ses01_t2w_brain_mask MSC01_ses01_anat_Grp1_uwrp none MSC01_ses01_anat_Grp1_uwrp_to_MSC01_ses01_t2w_t4 4099
 
               **What Happens Under the Hood:**
 
@@ -682,7 +684,7 @@ Examples
               .. code-block:: bash
 
                 # Pass 2
-                imgreg_4dfp SUBJ_MSC01_func01_t2w SUBJ_MSC01_func01_t2w_brain_mask SUBJ_MSC01_func01_anat_Grp1_uwrp none SUBJ_MSC01_func01_anat_Grp1_uwrp_to_SUBJ_MSC01_func01_t2w_t4 1027
+                imgreg_4dfp MSC01_ses01_t2w MSC01_ses01_t2w_brain_mask MSC01_ses01_anat_Grp1_uwrp none MSC01_ses01_anat_Grp1_uwrp_to_MSC01_ses01_t2w_t4 1027
 
               **What Happens Under the Hood:**
 
@@ -717,13 +719,13 @@ Examples
               .. code-block:: bash
 
                 # Pass 3 & 4
-                imgreg_4dfp SUBJ_MSC01_func01_t2w SUBJ_MSC01_func01_t2w_brain_mask SUBJ_MSC01_func01_anat_Grp1_uwrp SUBJ_MSC01_func01_anat_Grp1_uwrp_brain_mask SUBJ_MSC01_func01_anat_Grp1_uwrp_to_SUBJ_MSC01_func01_t2w_t4 2051
-                imgreg_4dfp SUBJ_MSC01_func01_t2w SUBJ_MSC01_func01_t2w_brain_mask SUBJ_MSC01_func01_anat_Grp1_uwrp SUBJ_MSC01_func01_anat_Grp1_uwrp_brain_mask SUBJ_MSC01_func01_anat_Grp1_uwrp_to_SUBJ_MSC01_func01_t2w_t4 2051
+                imgreg_4dfp MSC01_ses01_t2w MSC01_ses01_t2w_brain_mask MSC01_ses01_anat_Grp1_uwrp MSC01_ses01_anat_Grp1_uwrp_brain_mask MSC01_ses01_anat_Grp1_uwrp_to_MSC01_ses01_t2w_t4 2051
+                imgreg_4dfp MSC01_ses01_t2w MSC01_ses01_t2w_brain_mask MSC01_ses01_anat_Grp1_uwrp MSC01_ses01_anat_Grp1_uwrp_brain_mask MSC01_ses01_anat_Grp1_uwrp_to_MSC01_ses01_t2w_t4 2051
 
               **What Happens Under the Hood:**
 
               * Narrows sampling step size from 12.0 mm to 5.0 mm for fine-grained local gradient evaluation.
-              * Introduces the target brain mask (``SUBJ_MSC01_func01_anat_Grp1_uwrp_brain_mask``) to restrict voxel evaluation to brain tissue.
+              * Introduces the target brain mask (``MSC01_ses01_anat_Grp1_uwrp_brain_mask``) to restrict voxel evaluation to brain tissue.
               * Executes two sequential passes to achieve full parameter stability across all 6 rigid-body DOF.
               * Uses :term:`Vector Gradient Alignment` (Bit :bdg-success:`256` DISABLED)
 
@@ -754,13 +756,13 @@ Examples
               .. code-block:: bash
 
                 # Pass 5
-                imgreg_4dfp SUBJ_MSC01_func01_t2w SUBJ_MSC01_func01_t2w_brain_mask SUBJ_MSC01_func01_anat_Grp1_uwrp SUBJ_MSC01_func01_anat_Grp1_uwrp_brain_mask SUBJ_MSC01_func01_anat_Grp1_uwrp_to_SUBJ_MSC01_func01_t2w_t4 10243
+                imgreg_4dfp MSC01_ses01_t2w MSC01_ses01_t2w_brain_mask MSC01_ses01_anat_Grp1_uwrp MSC01_ses01_anat_Grp1_uwrp_brain_mask MSC01_ses01_anat_Grp1_uwrp_to_MSC01_ses01_t2w_t4 10243
 
               **What Happens Under the Hood:**
 
               * Activates the Newton-Raphson optimization function (:bdg-secondary:`8192`) using a fixed 5.0 mm step size (:bdg-info:`2048`).
               * Computes the :term:`Hessian Matrix` of partial second derivatives to map the curvature of the objective function landscape.
-              * Restricts objective evaluation strictly to valid brain tissue using the target brain mask (``SUBJ_MSC01_func01_t2w_brain_mask``).
+              * Restricts objective evaluation strictly to valid brain tissue using the target brain mask (``MSC01_ses01_t2w_brain_mask``).
               * Writes the final, fully converged :math:`4 \times 4` rigid transformation matrix to the output :term:`t4file`.
 
               **Output:**
@@ -815,8 +817,8 @@ Examples
               .. grid-item-card:: 🎯 Target (Reference) Image: T1w
                  :class-header: sd-bg-light sd-font-weight-bold
 
-                 * **Root Name:** ``SUBJ_MSC01_func01_mpr``
-                 * **Mask:** ``SUBJ_MSC01_func01_mpr_brain_mask``
+                 * **Root Name:** ``MSC01_ses01_mpr``
+                 * **Mask:** ``MSC01_ses01_mpr_brain_mask``
 
                  .. image:: /_static/tools/spatial_registration_and_transforms/imgreg_4dfp/case3/imgreg_c3_t1_source_data.png
                     :alt: T1 Target Image
@@ -826,9 +828,9 @@ Examples
               .. grid-item-card:: 📦 Source (Moving) Image: BOLD EPI
                  :class-header: sd-bg-light sd-font-weight-bold
 
-                 * **Root Name:** ``SUBJ_MSC01_func01_anat_Grp1_uwrp``
-                 * **Mask:** ``SUBJ_MSC01_func01_anat_Grp1_uwrp_brain_mask``
-                 * **t4file:** ``SUBJ_MSC01_func01_anat_Grp1_uwrp_to_SUBJ_MSC01_func01_mpr_t4``
+                 * **Root Name:** ``MSC01_ses01_anat_Grp1_uwrp``
+                 * **Mask:** ``MSC01_ses01_anat_Grp1_uwrp_brain_mask``
+                 * **t4file:** ``MSC01_ses01_anat_Grp1_uwrp_to_MSC01_ses01_mpr_t4``
 
                  .. image:: /_static/tools/spatial_registration_and_transforms/imgreg_4dfp/case3/imgreg_c3_anat_source_data.png
                     :alt: BOLD Source Image
@@ -856,8 +858,8 @@ Examples
               .. code-block:: bash
 
                 # Pass 1 & 2
-                imgreg_4dfp SUBJ_MSC01_func01_mpr SUBJ_MSC01_func01_mpr_brain_mask SUBJ_MSC01_func01_anat_Grp1_uwrp none SUBJ_MSC01_func01_anat_Grp1_uwrp_to_SUBJ_MSC01_func01_mpr_t4 4099
-                imgreg_4dfp SUBJ_MSC01_func01_mpr SUBJ_MSC01_func01_mpr_brain_mask SUBJ_MSC01_func01_anat_Grp1_uwrp none SUBJ_MSC01_func01_anat_Grp1_uwrp_to_SUBJ_MSC01_func01_mpr_t4 4099
+                imgreg_4dfp MSC01_ses01_mpr MSC01_ses01_mpr_brain_mask MSC01_ses01_anat_Grp1_uwrp none MSC01_ses01_anat_Grp1_uwrp_to_MSC01_ses01_mpr_t4 4099
+                imgreg_4dfp MSC01_ses01_mpr MSC01_ses01_mpr_brain_mask MSC01_ses01_anat_Grp1_uwrp none MSC01_ses01_anat_Grp1_uwrp_to_MSC01_ses01_mpr_t4 4099
 
               **What Happens Under the Hood:**
 
@@ -897,13 +899,13 @@ Examples
               .. code-block:: bash
 
                 # Pass 3
-                imgreg_4dfp SUBJ_MSC01_func01_mpr SUBJ_MSC01_func01_mpr_brain_mask SUBJ_MSC01_func01_anat_Grp1_uwrp SUBJ_MSC01_func01_anat_Grp1_uwrp_brain_mask SUBJ_MSC01_func01_anat_Grp1_uwrp_to_SUBJ_MSC01_func01_mpr_t4 3075
+                imgreg_4dfp MSC01_ses01_mpr MSC01_ses01_mpr_brain_mask MSC01_ses01_anat_Grp1_uwrp MSC01_ses01_anat_Grp1_uwrp_brain_mask MSC01_ses01_anat_Grp1_uwrp_to_MSC01_ses01_mpr_t4 3075
 
               **What Happens Under the Hood:**
 
               * Switches execution from global grid searching to local parabolic gradient optimization across all 6 rigid-body degrees of freedom.
               * Combines a wide parameter search radius (1.2x multiplier via Bit :bdg-danger:`1024`) for broad rotational capture with a tight 5.0 mm spatial sampling grid (via Bit :bdg-danger:`2048`).
-              * Introduces the source brain mask (``SUBJ_MSC01_func01_anat_Grp1_uwrp_brain_mask``) now that initial translation is established.
+              * Introduces the source brain mask (``MSC01_ses01_anat_Grp1_uwrp_brain_mask``) now that initial translation is established.
               * Uses :term:`Vector Gradient Alignment` (Bit :bdg-success:`256` DISABLED).
 
               **Output:**
@@ -933,8 +935,8 @@ Examples
               .. code-block:: bash
 
                 # Pass 4 & 5
-                imgreg_4dfp SUBJ_MSC01_func01_mpr SUBJ_MSC01_func01_mpr_brain_mask SUBJ_MSC01_func01_anat_Grp1_uwrp SUBJ_MSC01_func01_anat_Grp1_uwrp_brain_mask SUBJ_MSC01_func01_anat_Grp1_uwrp_to_SUBJ_MSC01_func01_mpr_t4 2051
-                imgreg_4dfp SUBJ_MSC01_func01_mpr SUBJ_MSC01_func01_mpr_brain_mask SUBJ_MSC01_func01_anat_Grp1_uwrp SUBJ_MSC01_func01_anat_Grp1_uwrp_brain_mask SUBJ_MSC01_func01_anat_Grp1_uwrp_to_SUBJ_MSC01_func01_mpr_t4 2051
+                imgreg_4dfp MSC01_ses01_mpr MSC01_ses01_mpr_brain_mask MSC01_ses01_anat_Grp1_uwrp MSC01_ses01_anat_Grp1_uwrp_brain_mask MSC01_ses01_anat_Grp1_uwrp_to_MSC01_ses01_mpr_t4 2051
+                imgreg_4dfp MSC01_ses01_mpr MSC01_ses01_mpr_brain_mask MSC01_ses01_anat_Grp1_uwrp MSC01_ses01_anat_Grp1_uwrp_brain_mask MSC01_ses01_anat_Grp1_uwrp_to_MSC01_ses01_mpr_t4 2051
 
 
               **What Happens Under the Hood:**
@@ -988,7 +990,7 @@ Examples
 
             .. code-block:: bash
 
-                imgreg_4dfp SUBJ_MSC01_func01_mpr SUBJ_MSC01_func01_mpr_brain_mask SUBJ_MSC01_func01_t2w none SUBJ_MSC01_func01_mpr_to_SUBJ_MSC01_func01_t2w_t4 2051
+                imgreg_4dfp MSC01_ses01_mpr none MSC01_ses01_t2w none MSC01_ses01_t2w_to_MSC01_ses01_mpr_t4 2051
 
             **Observed Behavior:**
 
@@ -996,8 +998,8 @@ Examples
 
             .. code-block:: text
 
-                Getifh: SUBJ_MSC01_func01_mpr.4dfp.ifh read error, imgfile='SUBJ_MSC01_func01_mpr.4dfp.img'
-                get_4dfp_dimoe: SUBJ_MSC01_func01_mpr.4dfp.img read error
+                Getifh: MSC01_ses01_mpr.4dfp.ifh read error, imgfile='MSC01_ses01_mpr.4dfp.img'
+                get_4dfp_dimoe: MSC01_ses01_mpr.4dfp.img read error
 
             .. image:: /_static/tools/spatial_registration_and_transforms/imgreg_4dfp/errors/imgreg_missing_ifh.png
                 :alt: Terminal output showing file opening error for missing image
@@ -1017,7 +1019,7 @@ Examples
 
             .. code-block:: bash
 
-                imgreg_4dfp SUBJ_MSC01_func01_mpr SUBJ_MSC01_func01_mpr_brain_mask SUBJ_MSC01_func01_t2w none SUBJ_MSC01_func01_mpr_to_SUBJ_MSC01_func01_t2w_t4 2051
+                imgreg_4dfp MSC01_ses01_mpr none MSC01_ses01_t2w none MSC01_ses01_t2w_to_MSC01_ses01_mpr_t4 2051
 
             **Observed Behavior:**
 
@@ -1025,7 +1027,7 @@ Examples
 
             .. code-block:: text
 
-                At line 110 of file /home/rd521/space_freesurfer/build/docker_ubuntu20/trunk/rd521-7.4.0/talairach_avi/t4_sub.f (unit = 8, file = 'SUBJ_MSC01_func01_mpr_to_SUBJ_MSC01_func01_t2w_t4')
+                At line 110 of file /home/rd521/space_freesurfer/build/docker_ubuntu20/trunk/rd521-7.4.0/talairach_avi/t4_sub.f (unit = 8, file = 'MSC01_ses01_mpr_to_MSC01_ses01_t2w_t4')
                 Fortran runtime error: End of file
 
             .. grid:: 1 2 2 2
