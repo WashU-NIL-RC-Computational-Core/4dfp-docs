@@ -34,7 +34,7 @@ MNI152
 ------
 
 Developed at the Montreal Neurological Institute (MNI) and through the International Consortium for Brain Mapping (ICBM) [4]_, **MNI152** is a standard population-averaged space used as the final output target in many modern preprocessing pipelines. 
-While modern pipelines often register images directly to MNI space, pre-computed :term:`t4files <t4file>` can be found in :term:`REFDIR` to convert between ``711-2B`` and ``MNI152``.
+While modern pipelines often register images directly to MNI space, pre-computed :term:`t4files <t4file>` can be found in :term:`$REFDIR` to convert between ``711-2B`` and ``MNI152``.
 
 .. rubric:: References
 
