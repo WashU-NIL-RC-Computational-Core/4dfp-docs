@@ -32,7 +32,7 @@ Usage
    :widths: 20 60
    :header-rows: 1
 
-   - - Flag / Argument
+   - - Flag / Option
      - Description
    - - ``-B``
      - :bdg-warning:`Legacy` Converts input transformation matrices from legacy atlas :ref:`711-2A <atlas_711-2a>` to :ref:`711-2B <atlas_711-2b>`.

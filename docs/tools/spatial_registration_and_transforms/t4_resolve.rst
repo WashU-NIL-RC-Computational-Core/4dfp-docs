@@ -17,9 +17,6 @@ compute optimal rigid body transforms connecting a set of images
 Usage
 -----
 
-t4_null vm11b_mpr1_to_711-2B_t4
-
-Options
 
 =======	=============================================================================
 -v		verbose mode

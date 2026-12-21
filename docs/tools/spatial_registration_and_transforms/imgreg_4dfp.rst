@@ -16,7 +16,7 @@ Description
 
 Calculates the 2D or 3D :term:`Affine Transformation` needed to line up a moving scan (**source**) with a reference scan (**target**). 
 
-The calculated alignment parameters are saved as a :math:`4 \times 4` matrix inside the specified :term:`t4file` (initialized via :ref:`t4_null` if missing).
+The calculated alignment parameters are saved as a :math:`4 \times 4` matrix inside the specified :term:`t4file` (initialized via :ref:`t4_ident <t4_ident>` if missing).
 
 **Example t4file with an identity matrix**
 
@@ -386,7 +386,7 @@ Examples
 
         .. div:: card-help-top-right
 
-          :card-help:`Image Generation Steps: | 1. Initialize (t4_null) & solve transform matrix (imgreg_4dfp) | 2. Resample image & mask to target space (t4img_4dfp) | 3. Skull-strip resampled volume (maskimg_4dfp) | 4. Render target & masked source overlay (fsleyes)`
+          :card-help:`Image Generation Steps: | 1. Initialize (t4_ident) & solve transform matrix (imgreg_4dfp) | 2. Resample image & mask to target space (t4img_4dfp) | 3. Skull-strip resampled volume (maskimg_4dfp) | 4. Render target & masked source overlay (fsleyes)`
 
         .. grid:: 1 2 2 2
             :gutter: 3
@@ -456,7 +456,7 @@ Examples
 
                   .. div:: card-help-top-right
 
-                    :card-help:`Image Generation Steps: | 1. Initialize (t4_null) & solve transform matrix (imgreg_4dfp) | 2. Resample image & mask to target space (t4img_4dfp) | 3. Skull-strip resampled volume (maskimg_4dfp) | 4. Render target & masked source overlay (fsleyes)`
+                    :card-help:`Image Generation Steps: | 1. Initialize (t4_ident) & solve transform matrix (imgreg_4dfp) | 2. Resample image & mask to target space (t4img_4dfp) | 3. Skull-strip resampled volume (maskimg_4dfp) | 4. Render target & masked source overlay (fsleyes)`
 
                   .. image:: /_static/tools/spatial_registration_and_transforms/imgreg_4dfp/case1/cmd1/imgreg_c1_cmd1_output.png
                       :alt: 4099 output
@@ -595,7 +595,7 @@ Examples
 
         .. div:: card-help-top-right
 
-          :card-help:`Image Generation Steps: | 1. Initialize (t4_null) & solve transform matrix (imgreg_4dfp) | 2. Resample image & mask to target space (t4img_4dfp) | 3. Skull-strip resampled volume (maskimg_4dfp) | 4. Render target & masked source overlay (fsleyes)`
+          :card-help:`Image Generation Steps: | 1. Initialize (t4_ident) & solve transform matrix (imgreg_4dfp) | 2. Resample image & mask to target space (t4img_4dfp) | 3. Skull-strip resampled volume (maskimg_4dfp) | 4. Render target & masked source overlay (fsleyes)`
 
         .. grid:: 1 2 2 2
             :gutter: 3
@@ -664,7 +664,7 @@ Examples
 
                   .. div:: card-help-top-right
 
-                    :card-help:`Image Generation Steps: | 1. Initialize (t4_null) & solve transform matrix (imgreg_4dfp) | 2. Resample image & mask to target space (t4img_4dfp) | 3. Skull-strip resampled volume (maskimg_4dfp) | 4. Render target & masked source overlay (fsleyes)`
+                    :card-help:`Image Generation Steps: | 1. Initialize (t4_ident) & solve transform matrix (imgreg_4dfp) | 2. Resample image & mask to target space (t4img_4dfp) | 3. Skull-strip resampled volume (maskimg_4dfp) | 4. Render target & masked source overlay (fsleyes)`
 
                   .. image:: /_static/tools/spatial_registration_and_transforms/imgreg_4dfp/case2/cmd1/imgreg_c2_cmd1_output.png
                       :alt: 4099 output
@@ -808,7 +808,7 @@ Examples
 
           .. div:: card-help-top-right
 
-            :card-help:`Image Generation Steps: | 1. Initialize (t4_null) & solve transform matrix (imgreg_4dfp) | 2. Resample image & mask to target space (t4img_4dfp) | 3. Skull-strip resampled volume (maskimg_4dfp) | 4. Render target & masked source overlay (fsleyes)`
+            :card-help:`Image Generation Steps: | 1. Initialize (t4_ident) & solve transform matrix (imgreg_4dfp) | 2. Resample image & mask to target space (t4img_4dfp) | 3. Skull-strip resampled volume (maskimg_4dfp) | 4. Render target & masked source overlay (fsleyes)`
 
 
           .. grid:: 1 2 2 2
@@ -879,7 +879,7 @@ Examples
 
                   .. div:: card-help-top-right
 
-                    :card-help:`Image Generation Steps: | 1. Initialize (t4_null) & solve transform matrix (imgreg_4dfp) | 2. Resample image & mask to target space (t4img_4dfp) | 3. Skull-strip resampled volume (maskimg_4dfp) | 4. Render target & masked source overlay (fsleyes)`
+                    :card-help:`Image Generation Steps: | 1. Initialize (t4_ident) & solve transform matrix (imgreg_4dfp) | 2. Resample image & mask to target space (t4img_4dfp) | 3. Skull-strip resampled volume (maskimg_4dfp) | 4. Render target & masked source overlay (fsleyes)`
 
                   .. image:: /_static/tools/spatial_registration_and_transforms/imgreg_4dfp/case1/cmd1/imgreg_c1_cmd1_output.png
                       :alt: 4099 output
@@ -1048,7 +1048,7 @@ Examples
             .. admonition:: Resolution
                 :class: warning
 
-                If starting a registration from scratch, initialize a new identity matrix using :ref:`t4_null` prior to calling ``imgreg_4dfp``.
+                If starting a registration from scratch, initialize a new identity matrix using :ref:t4_ident <t4_ident> prior to calling ``imgreg_4dfp``.
             
 .. rubric:: References
 

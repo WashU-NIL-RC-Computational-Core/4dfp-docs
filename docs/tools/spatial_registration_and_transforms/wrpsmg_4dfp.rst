@@ -2,7 +2,7 @@
 
 wrpsmg_4dfp
 ===========
-.. rubric:: Tool: ``t4_null``
+.. rubric:: Tool: `t4_ident <t4_ident>`
 
 Synopsis
 --------

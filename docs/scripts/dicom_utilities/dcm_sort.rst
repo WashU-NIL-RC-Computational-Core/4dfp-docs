@@ -44,7 +44,7 @@ Usage
    :widths: 15 85
    :header-rows: 1
 
-   - - Flag
+   - - Flag / Option
      - Description
    - - ``-c``
      - Copies DICOM files to ``$CWD/[study #]`` instead of creating symbolic links.

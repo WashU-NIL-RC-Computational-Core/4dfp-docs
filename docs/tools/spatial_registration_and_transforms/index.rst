@@ -13,7 +13,7 @@ Spatial Registration & Transforms
    t4_mul <t4_mul>
    t4_inv <t4_inv>
    t4_factor <t4_factor>
-   t4_null <t4_null>
+   t4_ident <t4_ident>
    t4_resolve <t4_resolve>
    t4_pts <t4_pts>
    stretch_out <stretch_out>
@@ -79,8 +79,8 @@ Spatial Registration & Transforms
 
       Decompose a t4 transformation matrix into fundamental affine components, including translation, rotation, and stretch/scaling.
 
-   .. grid-item-card:: ⭕ t4_null
-      :link: t4_null
+   .. grid-item-card:: ⭕ t4_ident
+      :link: t4_ident
       :link-type: doc
       :class-card: nav-card
 

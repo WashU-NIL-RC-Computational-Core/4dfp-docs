@@ -30,7 +30,7 @@ Usage
    :widths: 15 60
    :header-rows: 1
 
-   - - Flag
+   - - Flag / Option
      - Description
    - - ``-b``
      - Reads data using :term:`Big-Endian` byte order (used in older imaging systems).

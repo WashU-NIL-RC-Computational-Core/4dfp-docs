@@ -38,7 +38,7 @@ Usage
    :widths: 15 85
    :header-rows: 1
 
-   - - Flag
+   - - Flag / Option
      - Description
    - - ``-d``
      - Enables verbose debug mode to display detailed log information.
