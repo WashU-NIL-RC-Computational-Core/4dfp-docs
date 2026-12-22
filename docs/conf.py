@@ -59,7 +59,7 @@ author = u'Avi Snyder, Jon Koller, Haley Acevedo'
 
 html_baseurl = "https://4dfp.readthedocs.io/en/latest/"
 
-sitemap_url_scheme = "{lang}{version}{link}"
+sitemap_url_scheme = "{link}"
 sitemap_locales = [None]
 
 # The version info for the project you're documenting, acts as replacement for
